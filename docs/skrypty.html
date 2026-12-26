@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skrypty i API — FLARUNO</title>
+  <meta name="description" content="Dokumentacja skryptów FLARUNO w JavaScript i Lua: API w stylu Robloxa (usługi, instancje, zdarzenia, Vector3, Color3, task, require), stare API i przeglądarka haseł.">
+  <meta name="theme-color" content="#070812">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="Skrypty i API — FLARUNO">
+  <meta property="og:description" content="Dokumentacja skryptów FLARUNO w JavaScript i Lua: API w stylu Robloxa (usługi, instancje, zdarzenia, Vector3, Color3, task, require), stare API i przeglądarka haseł.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/skrypty.html">
+  <link rel="canonical" href="https://hyperzmylka.github.io/flaruno/skrypty.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/api-data.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+  </defs></svg>
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.12.0 — Znajomi jak w Robloxie: panel znajomych, dołączanie do gier i ostatnio spotkani gracze</span><a class="newsbar-link" href="artykul.html?wpis=znajomi-jak-w-robloxie">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="player.html">Player</a>
+        <a href="studio.html">Studio</a>
+        <a href="skrypty.html" aria-current="page">Skrypty</a>
+        <a href="pobierz.html">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Ścieżka"><a href="index.html">Start</a><span class="sep">/</span><span>Skrypty i API</span></nav>
+        <div class="hero-badges">
+          <span class="badge badge-accent">Dokumentacja skryptów</span>
+          <span class="badge badge-green"><span class="dot"></span> API w stylu Robloxa od 0.10.0</span>
+          <span class="badge">JavaScript + Lua 5.3</span>
+        </div>
+        <h1>Skrypty w FLARUNO — <span class="grad-text">JavaScript i Lua</span></h1>
+        <p class="lead">Skrypty z Eksploratora Studia działają w teście Play/Stop i w Playerze. Od 0.10.0 mają API w stylu Robloxa: usługi, instancje, zdarzenia, <code>Vector3</code>, <code>Color3</code>, <code>task.*</code> i <code>require</code>. Stare API <code>game.say</code>, <code>spawnCoin</code> i <code>onUpdate</code> nadal działa i można je łączyć z nowym.</p>
+        <div class="anchor-chips">
+          <a href="#pierwsze-kroki">Pierwsze kroki</a><a href="#pierwszy-skrypt">Pierwszy skrypt</a><a href="#przegladarka-api">Przeglądarka API (<span data-fill="apiCount">61</span> haseł)</a><a href="artykul.html?wpis=przewodnik-skrypty-roblox">Przewodnik</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px" aria-label="Dokumentacja skryptów">
+      <div class="wrap">
+        <div class="doc-layout">
+          <nav class="doc-nav" aria-label="Spis treści dokumentacji">
+          <div class="rail-title">Na tej stronie</div>
+          <a href="#pierwsze-kroki" class="active">Pierwsze kroki</a>
+          <a href="#pierwszy-skrypt">Pierwszy skrypt</a>
+          <a href="#uslugi" class="sub">Usługi</a>
+          <a href="#instancje" class="sub">Instancje i właściwości</a>
+          <a href="#vector3-color3" class="sub">Vector3 i Color3</a>
+          <a href="#zdarzenia" class="sub">Zdarzenia</a>
+          <a href="#zadania" class="sub">Zadania (task)</a>
+          <a href="#moduly" class="sub">Moduły i require</a>
+          <a href="#kolejnosc" class="sub">Kolejność startu</a>
+          <a href="#stare-api" class="sub">Stare API</a>
+          <a href="#przegladarka-api">Przeglądarka API</a>
+          <a href="#edytor">Edytor skryptów</a>
+        </nav>
+          <div class="doc-content">
+
+            <section class="card doc-section" id="pierwsze-kroki">
+              <h2>Pierwsze kroki</h2>
+              <p>Skrypty w grze pochodzą z dwóch miejsc: <strong>Eksploratora Studia</strong> (Script, LocalScript, ModuleScript w JavaScript albo Lua) oraz <strong>starych skryptów globalnych</strong> (<code>scripts.javascript</code> i <code>scripts.lua</code>). Te drugie działają dla zgodności ze starszymi zapisami i grami. Oba typy uruchamiają się w Playerze oraz w teście Play/Stop w Studiu.</p>
+              <ol class="doc-list-number">
+                <li><strong>Otwórz FLARUNO Studio</strong> i wybierz usługę w Eksploratorze (np. <code>ServerScriptService</code> dla Script albo <code>StarterGui</code> dla LocalScript).</li>
+                <li><strong>Kliknij <code>+</code></strong> w nagłówku Eksploratora (albo PPM na usłudze) i wybierz typ oraz język: <strong>Script</strong>, <strong>LocalScript</strong> lub <strong>ModuleScript</strong>, w JavaScript albo Lua.</li>
+                <li><strong>Pisz kod</strong> w zakładce <em>Edytor skryptów</em>. Podpowiedzi API otworzysz <kbd>Ctrl+Spacja</kbd>, a przykłady dopasowane do typu skryptu wczytasz przyciskiem <strong>Przykład</strong>.</li>
+                <li><strong>Sprawdź składnię</strong> i przetestuj: <kbd>Ctrl+Enter</kbd> w edytorze albo <strong>Play</strong> (<kbd>F5</kbd>) w Studiu. Błąd składni otworzy winny skrypt z numerem linii.</li>
+                <li><strong>Zapisz</strong> (<kbd>Ctrl+S</kbd>) i uruchom grę w Playerze przyciskiem <strong>Player</strong> lub przyciskiem <strong>Opublikuj</strong>, żeby trafiła do katalogu w chmurze.</li>
+              </ol>
+              <div class="callout blue">
+                <span class="callout-ico" aria-hidden="true">📘</span>
+                <div><p>Wolisz przewodnik z przykładami? Przeczytaj <a href="artykul.html?wpis=przewodnik-skrypty-roblox">Przewodnik: skrypty w stylu Robloxa w FLARUNO</a>.</p></div>
+              </div>
+            </section>
+
+            <section class="card doc-section" id="pierwszy-skrypt">
+              <h2>Pierwszy skrypt: wirująca platforma</h2>
+              <p>Ten sam skrypt w obu językach tworzy część <code>Part</code>, ustawia jej rozmiar, pozycję i kolor, dodaje do świata przez <code>Parent = workspace</code>, a potem przesuwa ją w każdą klatkę. Części z <code>Part</code> są renderowane i mają kolizje zarówno w Playerze, jak i w teście Play/Stop.</p>
+              <div class="code-tabs" id="tabs-first-script">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-first-script-js" aria-controls="panel-first-script-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-first-script-lua" aria-controls="panel-first-script-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-first-script-js" role="tabpanel" aria-labelledby="tab-first-script-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Script „Platforma”</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">// Script „Platforma” (ServerScriptService)
+const RunService = game.GetService(&quot;RunService&quot;);
+
+const platform = Instance.new(&quot;Part&quot;);
+platform.Name = &quot;Platforma&quot;;
+platform.Size = new Vector3(6, 1, 6);
+platform.Position = new Vector3(0, 4, 0);
+platform.Color = Color3.fromRGB(90, 170, 255);
+platform.Parent = workspace;
+
+let angle = 0;
+RunService.Heartbeat.Connect((dt) =&gt; {
+  angle += dt;
+  platform.Position = new Vector3(Math.sin(angle) * 3, 4, 0);
+});</code></pre></div></div>
+        <div class="tab-panel" id="panel-first-script-lua" role="tabpanel" aria-labelledby="tab-first-script-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">-- Script „Platforma” (ServerScriptService)
+local RunService = game:GetService(&quot;RunService&quot;)
+
+local platform = Instance.new(&quot;Part&quot;)
+platform.Name = &quot;Platforma&quot;
+platform.Size = Vector3.new(6, 1, 6)
+platform.Position = Vector3.new(0, 4, 0)
+platform.Color = Color3.fromRGB(90, 170, 255)
+platform.Parent = workspace
+
+local angle = 0
+RunService.Heartbeat:Connect(function(dt)
+  angle = angle + dt
+  platform.Position = Vector3.new(math.sin(angle) * 3, 4, 0)
+end)</code></pre></div></div>
+      </div>
+              <p style="margin-top:16px">Zwróć uwagę na różnice: w JavaScript usługę pobierasz przez <code>game.GetService("RunService")</code>, a w Lua przez <code>game:GetService("RunService")</code>. Zdarzenia w JS łączysz przez <code>.Connect(fn)</code>, a w Lua przez <code>:Connect(function() ... end)</code>. Reszta — <code>Instance.new</code>, <code>Vector3</code>, <code>Color3</code>, właściwości i <code>Parent</code> — wygląda niemal identycznie.</p>
+            </section>
+
+            <section class="card doc-section" id="uslugi">
+              <h2>Usługi</h2>
+              <p>Zamiast sięgać po zmienne globalne, pobierz usługę z <code>game</code>. Skrót <code>workspace</code> (oraz <code>game.Workspace</code>) wskazuje świat gry i działa bez <code>GetService</code>.</p>
+              <div class="service-grid">
+                <div class="service-tile"><code>Workspace</code><span>Świat gry: bloki, monety, modele, teren i części tworzone skryptami. Skrót <code>workspace</code>.</span></div>
+                <div class="service-tile"><code>Players</code><span>Gracze: <code>LocalPlayer</code>, <code>GetPlayers()</code>, zdarzenia <code>PlayerAdded</code> i <code>PlayerRemoving</code>.</span></div>
+                <div class="service-tile"><code>Lighting</code><span>Oświetlenie sceny widoczne w widoku 3D, w teście Play/Stop i w Playerze.</span></div>
+                <div class="service-tile"><code>ReplicatedStorage</code><span>Wspólne obiekty i ModuleScripty, np. <code>Nagroda</code> albo <code>LuaMod</code>.</span></div>
+                <div class="service-tile"><code>ServerScriptService</code><span>Skrypty Script i stare skrypty globalne JavaScript/Lua.</span></div>
+                <div class="service-tile"><code>StarterGui</code><span>Logika po stronie gracza — LocalScript.</span></div>
+                <div class="service-tile"><code>RunService</code><span><code>Heartbeat</code>, <code>Stepped</code>, <code>RenderStepped</code>, <code>IsServer()</code>, <code>IsClient()</code>.</span></div>
+              </div>
+              <div class="code-tabs" id="tabs-services">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-services-js" aria-controls="panel-services-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-services-lua" aria-controls="panel-services-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-services-js" role="tabpanel" aria-labelledby="tab-services-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Pobieranie usług</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">const Players = game.GetService(&quot;Players&quot;);
+const RunService = game.GetService(&quot;RunService&quot;);
+const Lighting = game.GetService(&quot;Lighting&quot;);</code></pre></div></div>
+        <div class="tab-panel" id="panel-services-lua" role="tabpanel" aria-labelledby="tab-services-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">local Players = game:GetService(&quot;Players&quot;)
+local RunService = game:GetService(&quot;RunService&quot;)
+local Lighting = game:GetService(&quot;Lighting&quot;)</code></pre></div></div>
+      </div>
+            </section>
+
+            <section class="card doc-section" id="instancje">
+              <h2>Instancje i właściwości</h2>
+              <p><code>Instance.new("Klasa")</code> tworzy obiekt. Obsługiwane klasy to <code>Part</code>, <code>Folder</code>, <code>BindableEvent</code>, <code>RemoteEvent</code>, <code>StringValue</code>, <code>NumberValue</code> i <code>BoolValue</code>. Ustawienie <code>Parent = workspace</code> dla części dodaje ją do świata 3D — od razu jest widoczna, ma kolizje i reaguje na zmiany właściwości w trakcie gry. <code>Destroy()</code> usuwa obiekt.</p>
+              <div class="code-tabs" id="tabs-instances">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-instances-js" aria-controls="panel-instances-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-instances-lua" aria-controls="panel-instances-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-instances-js" role="tabpanel" aria-labelledby="tab-instances-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Tworzenie instancji</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">const folder = Instance.new(&quot;Folder&quot;);
+folder.Name = &quot;Nagrody&quot;;
+folder.Parent = workspace;
+
+const part = Instance.new(&quot;Part&quot;);
+part.Name = &quot;Platforma&quot;;
+part.Size = new Vector3(6, 1, 6);
+part.Position = new Vector3(0, 4, 0);
+part.Color = Color3.fromRGB(90, 170, 255);
+part.Anchored = true;
+
+const box = Instance.new(&quot;Part&quot;);
+box.Name = &quot;Skrzynia&quot;;
+box.Parent = folder;</code></pre></div></div>
+        <div class="tab-panel" id="panel-instances-lua" role="tabpanel" aria-labelledby="tab-instances-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">local folder = Instance.new(&quot;Folder&quot;)
+folder.Name = &quot;Nagrody&quot;
+folder.Parent = workspace
+
+local part = Instance.new(&quot;Part&quot;)
+part.Name = &quot;Platforma&quot;
+part.Size = Vector3.new(6, 1, 6)
+part.Position = Vector3.new(0, 4, 0)
+part.Color = Color3.fromRGB(90, 170, 255)
+part.Anchored = true
+
+local box = Instance.new(&quot;Part&quot;)
+box.Name = &quot;Skrzynia&quot;
+box.Parent = folder</code></pre></div></div>
+      </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Właściwość</th><th>Opis</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="mono">Name · ClassName · FullName</span></td><td>Nazwa obiektu, klasa (np. <code>Part</code>) i pełna ścieżka w drzewie obiektów</td></tr>
+                    <tr><td><span class="mono">Parent</span></td><td>Rodzic obiektu. Dla części ustawienie <code>workspace</code> dodaje ją do świata 3D.</td></tr>
+                    <tr><td><span class="mono">Position · Size</span></td><td>Pozycja i rozmiar części jako <code>Vector3</code>; zmiana działa na żywo</td></tr>
+                    <tr><td><span class="mono">Color · Transparency</span></td><td>Kolor jako <code>Color3</code> oraz przezroczystość (0–1)</td></tr>
+                    <tr><td><span class="mono">Anchored · CanCollide</span></td><td>Czy część jest nieruchoma i czy ma kolizje z graczem</td></tr>
+                    <tr><td><span class="mono">Value</span></td><td>Wartość dla <code>StringValue</code>, <code>NumberValue</code> i <code>BoolValue</code></td></tr>
+                    <tr><td><span class="mono">Enabled · Disabled</span></td><td>Włączanie i wyłączanie skryptów oraz innych obiektów</td></tr>
+                    <tr><td><span class="mono">Source</span></td><td>Treść skryptu (Script, LocalScript, ModuleScript)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top:14px">Do drzewa obiektów służą metody <code>FindFirstChild(name)</code>, <code>WaitForChild(name)</code>, <code>FindFirstChildOfClass(cls)</code>, <code>FindFirstChildWhichIsA(cls)</code>, <code>GetChildren()</code>, <code>GetDescendants()</code>, <code>IsA(cls)</code>, <code>IsDescendantOf(obj)</code>, <code>FindFirstAncestor(name)</code> i <code>ClearAllChildren()</code>. <code>WaitForChild</code> w JavaScript zwraca Promise, a w Lua wstrzymuje bieżący wątek.</p>
+            </section>
+
+            <section class="card doc-section" id="vector3-color3">
+              <h2>Vector3 i Color3</h2>
+              <p><code>Vector3</code> reprezentuje wektor 3D: ma pola <code>X</code>, <code>Y</code>, <code>Z</code> (oraz małe <code>x</code>, <code>y</code>, <code>z</code>), długość <code>Magnitude</code> i wektor jednostkowy <code>Unit</code>. Stałe <code>zero</code>, <code>one</code>, <code>xAxis</code>, <code>yAxis</code> i <code>zAxis</code> są dostępne na klasie. W JavaScript możesz użyć <code>new Vector3(x, y, z)</code> albo <code>Vector3.new(x, y, z)</code>; działania wykonasz metodami <code>Add</code>, <code>Sub</code>, <code>Mul</code> i <code>Div</code>, a w Lua zwykłymi operatorami <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>.</p>
+              <p><code>Color3.fromRGB(r, g, b)</code> przyjmuje zakres 0–255, <code>Color3.new(r, g, b)</code> zakres 0–1, a <code>Color3.fromHex("#rrggbb")</code> zapis szesnastkowy (obsługuje też skrócony <code>#rgb</code>). Pola <code>R</code>, <code>G</code>, <code>B</code> mają zakres 0–1. <code>toHex()</code> / <code>:ToHex()</code> zwraca kolor jako <code>#rrggbb</code> małymi literami, a <code>toString()</code> / <code>:ToString()</code> — zapis w rodzaju <code>Color3(r, g, b)</code>.</p>
+              <div class="code-tabs" id="tabs-vector-color">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-vector-color-js" aria-controls="panel-vector-color-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-vector-color-lua" aria-controls="panel-vector-color-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-vector-color-js" role="tabpanel" aria-labelledby="tab-vector-color-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Vector3 i Color3</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">const v = new Vector3(3, 4, 0);
+print(v.X, v.Y, v.Z);        // 3 4 0
+print(v.Magnitude);          // 5
+print(v.Unit);               // Vector3(0.6, 0.8, 0)
+print(v.Add(new Vector3(1, 1, 1))); // Vector3(4, 5, 1)
+
+const c = Color3.fromHex(&quot;#5aaaff&quot;);
+print(c.R, c.G, c.B);        // 0.3529... 0.6666... 1
+print(c.toHex());            // #5aaaff
+print(Color3.fromRGB(255, 128, 0).toHex()); // #ff8000
+print(Color3.new(1, 0.5, 0).toHex());       // #ff8000</code></pre></div></div>
+        <div class="tab-panel" id="panel-vector-color-lua" role="tabpanel" aria-labelledby="tab-vector-color-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">local v = Vector3.new(3, 4, 0)
+print(v.X, v.Y, v.Z)         -- 3 4 0
+print(v.Magnitude)           -- 5
+print(v.Unit)                -- Vector3(0.6, 0.8, 0)
+print(v + Vector3.new(1, 1, 1)) -- Vector3(4, 5, 1)
+
+local c = Color3.fromHex(&quot;#5aaaff&quot;)
+print(c.R, c.G, c.B)         -- 0.3529... 0.6666... 1
+print(c:ToHex())             -- #5aaaff
+print(Color3.fromRGB(255, 128, 0):ToHex()) -- #ff8000
+print(Color3.new(1, 0.5, 0):ToHex())       -- #ff8000</code></pre></div></div>
+      </div>
+            </section>
+
+            <section class="card doc-section" id="zdarzenia">
+              <h2>Zdarzenia</h2>
+              <p>Zdarzenia to sygnały (<code>Signal</code>) z metodami <code>Connect</code>, <code>Once</code>, <code>Wait</code> i <code>Fire</code>. Poza własnymi zdarzeniami z <code>BindableEvent</code> i <code>RemoteEvent</code> dostępne są zdarzenia wbudowane.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Metoda</th><th>JavaScript</th><th>Lua</th><th>Działanie</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Connect</strong></td><td><code>signal.Connect(fn)</code></td><td><code>signal:Connect(fn)</code></td><td>Wywołuje funkcję przy każdym zdarzeniu</td></tr>
+                    <tr><td><strong>Once</strong></td><td><code>signal.Once(fn)</code></td><td><code>signal:Once(fn)</code></td><td>Wywołuje funkcję tylko raz, potem się odpina</td></tr>
+                    <tr><td><strong>Wait</strong></td><td><code>signal.Wait()</code> → Promise</td><td><code>signal:Wait()</code></td><td>Czeka na następne <code>Fire</code> i zwraca jego argument (przy kilku — listę); w Lua wstrzymuje bieżący wątek</td></tr>
+                    <tr><td><strong>Fire</strong></td><td><code>signal.Fire(...)</code></td><td><code>signal:Fire(...)</code></td><td>Wywołuje podłączone funkcje z argumentami</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top:14px"><strong>Wbudowane sygnały:</strong> <code>ChildAdded</code>, <code>ChildRemoved</code>, <code>Destroying</code>, <code>Changed</code>, <code>GetPropertyChangedSignal("Position")</code>, <code>Players.PlayerAdded</code>, <code>Players.PlayerRemoving</code> oraz <code>RunService.Heartbeat</code>, <code>Stepped</code> i <code>RenderStepped</code>. <code>BindableEvent</code> udostępnia sygnał <code>Event</code> i metodę <code>Fire(...)</code>.</p>
+              <p><code>RemoteEvent</code> udostępnia <code>OnServerEvent</code>, <code>OnClientEvent</code>, <code>FireServer(...)</code>, <code>FireClient(player, ...)</code> i <code>FireAllClients(...)</code>. <code>FireServer</code> wywołuje <code>OnServerEvent</code> z lokalnym graczem jako pierwszym argumentem, a <code>FireClient</code> / <code>FireAllClients</code> wywołują <code>OnClientEvent</code>. Działa to w obrębie jednego środowiska gry (nie wysyła zdarzeń przez MQTT do innych komputerów).</p>
+              <div class="code-tabs" id="tabs-events">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-events-js" aria-controls="panel-events-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-events-lua" aria-controls="panel-events-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-events-js" role="tabpanel" aria-labelledby="tab-events-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Zdarzenia i gracze</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">const Players = game.GetService(&quot;Players&quot;);
+
+Players.PlayerAdded.Connect((player) =&gt; {
+  print(&quot;Dołączył:&quot;, player.Name);
+});
+Players.PlayerRemoving.Connect((player) =&gt; {
+  print(&quot;Wyszedł:&quot;, player.Name);
+});
+
+const zdarzenie = Instance.new(&quot;BindableEvent&quot;);
+zdarzenie.Event.Connect((tekst) =&gt; print(&quot;Odebrano:&quot;, tekst));
+zdarzenie.Fire(&quot;Cześć!&quot;);</code></pre></div></div>
+        <div class="tab-panel" id="panel-events-lua" role="tabpanel" aria-labelledby="tab-events-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">local Players = game:GetService(&quot;Players&quot;)
+
+Players.PlayerAdded:Connect(function(player)
+  print(&quot;Dołączył:&quot;, player.Name)
+end)
+Players.PlayerRemoving:Connect(function(player)
+  print(&quot;Wyszedł:&quot;, player.Name)
+end)
+
+local zdarzenie = Instance.new(&quot;BindableEvent&quot;)
+zdarzenie.Event:Connect(function(tekst) print(&quot;Odebrano:&quot;, tekst) end)
+zdarzenie:Fire(&quot;Cześć!&quot;)</code></pre></div></div>
+      </div>
+              <p style="margin-top:14px"><code>PlayerAdded</code> dostaje gracza z polem <code>Name</code>. W Playerze lokalny gracz jest zgłaszany na starcie, a zdalni gracze przy dołączaniu i opuszczaniu pokoju w multiplayerze. W Studiu podczas testu jest tylko <code>LocalPlayer</code>.</p>
+            </section>
+
+            <section class="card doc-section" id="zadania">
+              <h2>Zadania: task.wait, spawn, delay, defer, cancel</h2>
+              <p><code>task.wait(s)</code> czeka <code>s</code> sekund (bez argumentu — jedną klatkę). W JavaScript zwraca Promise, więc w funkcji <code>async</code> używasz <code>await task.wait(1)</code>; w Lua wstrzymuje bieżący wątek. Każdy skrypt i callback Lua ma własny wątek, więc czekanie nie blokuje gry.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Funkcja</th><th>Działanie</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="mono">task.wait(s) · task.wait()</span></td><td>Czeka <code>s</code> sekund lub jedną klatkę. JS: Promise; Lua: wstrzymuje bieżący wątek.</td></tr>
+                    <tr><td><span class="mono">task.spawn(fn, ...)</span></td><td>Uruchamia funkcję od razu jako osobne zadanie (w Lua w nowym wątku).</td></tr>
+                    <tr><td><span class="mono">task.delay(s, fn, ...)</span></td><td>Wywołuje funkcję po <code>s</code> sekundach.</td></tr>
+                    <tr><td><span class="mono">task.defer(fn, ...)</span></td><td>Odkłada wywołanie funkcji do następnej klatki.</td></tr>
+                    <tr><td><span class="mono">task.cancel(zadanie)</span></td><td>Anuluje zadanie zwrócone przez <code>spawn</code>, <code>delay</code> lub <code>defer</code>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="code-tabs" id="tabs-tasks">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-tasks-js" aria-controls="panel-tasks-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-tasks-lua" aria-controls="panel-tasks-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-tasks-js" role="tabpanel" aria-labelledby="tab-tasks-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Zadania w praktyce</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">const RunService = game.GetService(&quot;RunService&quot;);
+let czas = 0;
+
+RunService.Heartbeat.Connect((dt) =&gt; {
+  czas += dt;
+});
+
+task.delay(2, () =&gt; print(&quot;Minęły 2 sekundy&quot;));
+task.spawn(() =&gt; print(&quot;Osobne zadanie&quot;));
+task.defer(() =&gt; print(&quot;Następna klatka&quot;));
+
+async function odliczanie() {
+  await task.wait(1);
+  print(&quot;Minęła sekunda, czas gry:&quot;, czas);
+}
+odliczanie();</code></pre></div></div>
+        <div class="tab-panel" id="panel-tasks-lua" role="tabpanel" aria-labelledby="tab-tasks-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">local RunService = game:GetService(&quot;RunService&quot;)
+local czas = 0
+
+RunService.Heartbeat:Connect(function(dt)
+  czas = czas + dt
+end)
+
+task.delay(2, function() print(&quot;Minęły 2 sekundy&quot;) end)
+task.spawn(function() print(&quot;Osobne zadanie&quot;) end)
+task.defer(function() print(&quot;Następna klatka&quot;) end)
+
+print(&quot;Czekam sekundę...&quot;)
+task.wait(1)
+print(&quot;Minęła sekunda, czas gry:&quot;, czas)</code></pre></div></div>
+      </div>
+            </section>
+
+            <section class="card doc-section" id="moduly">
+              <h2>Moduły i require</h2>
+              <p><strong>ModuleScript</strong> to kod wielokrotnego użytku — nie uruchamia się sam. Ładuje go <code>require("Nazwa")</code> w obu językach (w JavaScript także <code>game.require("Nazwa")</code>). Moduł jest wykonywany raz, a wynik jest pamiętany. W JavaScript zwracasz wartość przez <code>module.exports</code>, w Lua przez <code>return</code>.</p>
+              <div class="code-tabs" id="tabs-modules">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-modules-js" aria-controls="panel-modules-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-modules-lua" aria-controls="panel-modules-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-modules-js" role="tabpanel" aria-labelledby="tab-modules-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">ModuleScript i użycie</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">// ModuleScript „Nagroda” (ReplicatedStorage)
+module.exports = {
+  bonus: 5,
+  dodaj: (wynik) =&gt; wynik + 5,
+};
+
+// Script „Start” (ServerScriptService)
+const nagroda = require(&quot;Nagroda&quot;);
+game.say(&quot;Bonus: &quot; + nagroda.dodaj(1));
+print(&quot;Bonus:&quot;, nagroda.bonus);</code></pre></div></div>
+        <div class="tab-panel" id="panel-modules-lua" role="tabpanel" aria-labelledby="tab-modules-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">-- ModuleScript „LuaMod” (ReplicatedStorage)
+local M = {}
+function M.hello(name) return &quot;Cześć &quot; .. name end
+return M
+
+-- LocalScript (StarterGui)
+local mod = require(&quot;LuaMod&quot;)
+on_start(function() say(mod.hello(&quot;gracz&quot;)) end)</code></pre></div></div>
+      </div>
+              <p style="margin-top:14px">Wyłączony moduł nie jest uruchamiany — <code>require</code> zgłasza wtedy błąd. Moduł napisany w innym języku niż skrypt wywołujący też kończy się czytelnym komunikatem. Nazwy modułów są unikalne w obrębie Eksploratora; duplikat dostaje sufiks <code> 2</code>, <code> 3</code>…</p>
+            </section>
+
+            <section class="card doc-section" id="kolejnosc">
+              <h2>Kolejność startu i błędy</h2>
+              <ol class="doc-list-number">
+                <li><strong>Stare skrypty globalne JavaScript</strong> (<code>scripts.javascript</code>) — dla zgodności ze starszymi zapisami.</li>
+                <li><strong>Stare skrypty globalne Lua</strong> (<code>scripts.lua</code>).</li>
+                <li><strong>Skrypty Script</strong> z Eksploratora (logika serwerowa).</li>
+                <li><strong>Skrypty LocalScript</strong> z Eksploratora (logika gracza).</li>
+              </ol>
+              <p style="margin-top:14px"><strong>ModuleScripty</strong> nie startują same — uruchamiają się dopiero po <code>require</code>. Skrypty wyłączone w Eksploratorze (plakietka <code>OFF</code>) nie są uruchamiane. Błąd skryptu nie zatrzymuje gry: trafia do Konsoli w Studiu albo na czat w Playerze, z nazwą skryptu, typem i językiem.</p>
+              <div class="callout blue">
+                <span class="callout-ico" aria-hidden="true">💡</span>
+                <div><p>Świat i monety są liczone lokalnie u każdego gracza, a wspólne są pozycje postaci i czat. Części tworzone skryptami istnieją lokalnie w każdym kliencie — nie są synchronizowane między komputerami.</p></div>
+              </div>
+            </section>
+
+            <section class="card doc-section" id="stare-api">
+              <h2>Stare API (nadal działa)</h2>
+              <p>Starsze skrypty i zapisy gier korzystają z prostych funkcji globalnych. Możesz je mieszać z nowym API w jednym skrypcie — np. stworzyć część przez <code>Instance.new("Part")</code> i ogłosić wynik przez <code>game.say</code>.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>JavaScript</th><th>Lua</th><th>Działanie</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="mono">game.say(tekst)</span></td><td><span class="mono">say(tekst)</span></td><td>Wiadomość na czacie gry (lokalna)</td></tr>
+                    <tr><td><span class="mono">game.spawnCoin(x, y, z)</span></td><td><span class="mono">spawn_coin(x, y, z)</span></td><td>Dodaje monetę</td></tr>
+                    <tr><td><span class="mono">game.setScore(n) · addScore(n)</span></td><td><span class="mono">set_score(n) · add_score(n)</span></td><td>Ustawia lub zwiększa wynik</td></tr>
+                    <tr><td><span class="mono">game.getScore()</span></td><td><span class="mono">get_score()</span></td><td>Zwraca aktualny wynik</td></tr>
+                    <tr><td><span class="mono">game.setGoal(n)</span></td><td><span class="mono">set_goal(n)</span></td><td>Ustawia cel gry</td></tr>
+                    <tr><td><span class="mono">game.win()</span></td><td><span class="mono">win()</span></td><td>Wygrywa grę</td></tr>
+                    <tr><td><span class="mono">game.teleport(x, y, z)</span></td><td><span class="mono">teleport(x, y, z)</span></td><td>Przenosi gracza</td></tr>
+                    <tr><td><span class="mono">game.coinCount()</span></td><td><span class="mono">coin_count()</span></td><td>Liczba monet na mapie</td></tr>
+                    <tr><td><span class="mono">game.playerPos()</span></td><td><span class="mono">player_x() · player_y() · player_z()</span></td><td>Pozycja gracza</td></tr>
+                    <tr><td><span class="mono">game.onStart(fn) · onUpdate(fn)</span></td><td><span class="mono">on_start(fn) · on_update(fn)</span></td><td>Zdarzenia startu i aktualizacji</td></tr>
+                    <tr><td><span class="mono">game.require("Nazwa") · require("Nazwa")</span></td><td><span class="mono">require("Nazwa")</span></td><td>Ładuje ModuleScript raz i zapamiętuje wynik</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card doc-section" id="przegladarka-api">
+              <h2>Przeglądarka API</h2>
+              <p>Wyszukaj metodę, właściwość albo klasę. Filtry grupują hasła tematycznie, a wyszukiwarka szuka po nazwie, opisie i grupie — działa też po wpisaniu polskiej frazy bez ogonków (np. „uslugi”, „kolor”).</p>
+              <div class="api-toolbar">
+                <div class="chips" id="api-filters" role="group" aria-label="Grupy API"></div>
+                <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="api-search" type="search" placeholder="Szukaj API… (np. Vector3, Players)" aria-label="Szukaj w API" autocomplete="off" data-site-search></label>
+              </div>
+              <p class="api-stats" id="api-stats" aria-live="polite">Wczytywanie listy API…</p>
+              <div class="api-list" id="api-list">
+                <noscript><p class="api-empty">Przeglądarka API wymaga JavaScriptu. Pełny opis API znajdziesz w sekcjach powyżej.</p></noscript>
+              </div>
+            </section>
+
+            <section class="card doc-section" id="edytor">
+              <h2>Edytor skryptów w Studiu</h2>
+              <p>Skrypty piszesz w zakładce <strong>Edytor skryptów</strong> w dolnym panelu Studia (albo w Inspektorze → <strong>Skrypty</strong>). Edytor ma numerację linii, kolorowanie składni (także nowego API), wcięcie Tab = 2 spacje i osobne zakładki dla JavaScriptu oraz Lua.</p>
+              <ul class="check-list">
+                <li><strong>Autouzupełnianie API</strong> (<kbd>Ctrl+Spacja</kbd>) — podpowiedzi z opisami po <code>game.</code>, <code>task.</code>, <code>Instance.</code>, <code>part:</code> itd.; po <code>game.GetService("</code> lista usług. <kbd>Tab</kbd>/<kbd>Enter</kbd> wstawia, <kbd>Esc</kbd> zamyka.</li>
+                <li><strong>Auto-para, smart backspace i wcięcia</strong> — nawiasy i cudzysłowy domykają się same, zaznaczony tekst zostaje objęty parą, a <kbd>Enter</kbd> dodaje wcięcie nowej linii.</li>
+                <li><strong>Komentarze</strong> — <kbd>Ctrl+/</kbd> komentuje lub odkomentowuje zaznaczone linie (<code>//</code> w JS, <code>--</code> w Lua).</li>
+                <li><strong>Sprawdź składnię</strong> — błąd Lua ma numer linii (Fengari), JavaScript czytelny komunikat; <kbd>Ctrl+Enter</kbd> testuje skrypt, a <strong>Play</strong> (<kbd>F5</kbd>) sprawdza wszystkie skrypty przed startem.</li>
+                <li><strong>Przykłady</strong> — przycisk <strong>Przykład</strong> wstawia kod dopasowany do typu skryptu (Script, LocalScript, ModuleScript).</li>
+              </ul>
+              <div class="callout blue">
+                <span class="callout-ico" aria-hidden="true">🛠️</span>
+                <div><p>Pełny opis Studia, Eksploratora i edytora znajdziesz na stronie <a href="studio.html#edytor">FLARUNO Studio → Edytor skryptów</a>.</p></div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.12.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

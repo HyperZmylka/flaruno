@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pobierz FLARUNO — Player i Studio</title>
+  <meta name="description" content="Pobierz FLARUNO Player i FLARUNO Studio: najnowsze wydanie z GitHub Releases, sumy SHA-256, instalacja, wymagania i starsze wersje.">
+  <meta name="theme-color" content="#070812">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="Pobierz FLARUNO — Player i Studio">
+  <meta property="og:description" content="Pobierz FLARUNO Player i FLARUNO Studio: najnowsze wydanie z GitHub Releases, sumy SHA-256, instalacja, wymagania i starsze wersje.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/pobierz.html">
+  <link rel="canonical" href="https://hyperzmylka.github.io/flaruno/pobierz.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+  </defs></svg>
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.12.0 — Znajomi jak w Robloxie: panel znajomych, dołączanie do gier i ostatnio spotkani gracze</span><a class="newsbar-link" href="artykul.html?wpis=znajomi-jak-w-robloxie">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="player.html">Player</a>
+        <a href="studio.html">Studio</a>
+        <a href="skrypty.html">Skrypty</a>
+        <a href="pobierz.html" aria-current="page">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ścieżka"><a href="index.html">Start</a><span class="sep">/</span><span>Pobierz</span></nav>
+      <div class="hero-badges"><span class="badge badge-green"><span class="dot"></span> Najnowsze: <span data-fill="latestTag">v0.12.0</span></span><span class="badge badge-accent">Windows 10/11 · x64</span><span class="badge">Darmowe · MIT</span></div>
+      <h1>Pobierz FLARUNO <span class="grad-text"><span data-fill="latestVersion">v0.12.0</span></span></h1>
+      <p class="lead">Dwie aplikacje desktopowe: <strong>FLARUNO Player</strong> do grania i <strong>FLARUNO Studio</strong> do tworzenia gier. Pliki pochodzą z GitHub Releases, a ich integralność potwierdzają sumy SHA-256 z pliku <code>SHA256SUMS.txt</code>.</p>
+      <div class="anchor-chips"><a href="#najnowsze">Najnowsze pliki</a><a href="#instalacja">Instalacja</a><a href="#wymagania">Wymagania</a><a href="#starsze">Starsze wydania</a><a href="#weryfikacja">SHA-256</a><a href="#faq">FAQ</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="najnowsze" style="padding-top:26px" aria-labelledby="dl-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pobieranie</p>
+        <h2 id="dl-title">Najnowsze wydanie: <span class="grad-text" data-fill="latestTag">v0.12.0</span></h2>
+        <p class="lead">Wydanie z <span data-fill="latestDate">24 grudnia 2026</span>. Pobierz Player, Studio oraz plik z sumami kontrolnymi. Pliki są też dostępne na GitHubie.</p>
+      </div>
+      <div id="dl-latest">
+        <div class="card card-pad">
+          <p class="muted" style="margin-top:0">Wczytywanie plików najnowszego wydania…</p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn btn-primary" href="https://github.com/HyperZmylka/flaruno/releases/latest" target="_blank" rel="noopener noreferrer">Otwórz GitHub Releases ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">Wszystkie wydania ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:20px">
+        <span class="callout-ico" aria-hidden="true">⚠️</span>
+        <div>
+          <p><strong>Pliki <code>.exe</code> nie są podpisane certyfikatem.</strong> Windows SmartScreen może ostrzec przy pierwszym uruchomieniu — wybierz „Więcej informacji” → „Uruchom mimo to”. Integralność zapewniają HTTPS GitHuba i sumy SHA-256, które możesz sprawdzić samodzielnie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="instalacja" aria-labelledby="instalacja-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Krok po kroku</p>
+        <h2 id="instalacja-title">Instalacja <span class="grad-text">bez instalatora</span></h2>
+        <p class="lead">FLARUNO działa jako przenośne pliki <code>.exe</code> — wystarczy pobrać, zapisać w wybranym folderze i uruchomić.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div><h3>Pobierz pliki</h3><p>Pobierz <code>flaruno-player.exe</code> i <code>flaruno-studio.exe</code> (albo tylko tę aplikację, której potrzebujesz) oraz <code>SHA256SUMS.txt</code>.</p></div></div>
+        <div class="step"><span class="step-num">2</span><div><h3>Zapisz w wybranym folderze</h3><p>Np. <code>Dokumenty\FLARUNO\aplikacje</code>. Nie musisz nic instalować ani używać uprawnień administratora. Przy pierwszym uruchomieniu SmartScreen może poprosić o potwierdzenie — to normalne dla niepodpisanych plików.</p></div></div>
+        <div class="step"><span class="step-num">3</span><div><h3>Uruchom Player albo Studio</h3><p><strong>Studio</strong> od razu otwiera edytor nowej gry: buduj bloki, modele i teren, dodawaj skrypty, testuj przyciskiem <strong>Play</strong> (F5) i zapisuj. <strong>Player</strong> przy pierwszym uruchomieniu poprosi o konto — bez e-maila konto zakładasz od razu, a e-mail jest opcjonalny (w 0.12.0 wysyłka e-maili nie jest jeszcze aktywna).</p></div></div>
+        <div class="step"><span class="step-num">4</span><div><h3>Graj i publikuj</h3><p>W Studiu kliknij <strong>Opublikuj</strong>, żeby gra pojawiła się w katalogu w chmurze, albo <strong>Player</strong>, żeby od razu otworzyć ją w Playerze. Aktualizacje instalują się z GitHub Releases po potwierdzeniu — aplikacja sama weryfikuje SHA-256.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="wymagania" aria-labelledby="wymagania-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Zanim uruchomisz</p>
+        <h2 id="wymagania-title">Wymagania <span class="grad-text">i dane</span></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Element</th><th>Wymaganie</th></tr></thead>
+          <tbody>
+            <tr><td><strong>System</strong></td><td>Windows 10 lub Windows 11, 64-bit (x64)</td></tr>
+            <tr><td><strong>Środowisko</strong></td><td>Microsoft Edge WebView2 Runtime — zwykle jest już w Windows 10/11; jeśli go brakuje, aplikacja wymaga doinstalowania</td></tr>
+            <tr><td><strong>Internet</strong></td><td>Opcjonalny: potrzebny do katalogu w chmurze, multiplayera, kont i aktualizacji. Światy lokalne i Studio działają offline.</td></tr>
+            <tr><td><strong>Uprawnienia</strong></td><td>Zwykły użytkownik — aktualizator nie wymaga administratora, jeśli folder z aplikacją jest zapisywalny</td></tr>
+            <tr><td><strong>Miejsce</strong></td><td>Każdy plik <code>.exe</code> waży ok. 11 MB; gry i zapisy trafiają do <code>Dokumenty\FLARUNO</code></td></tr>
+            <tr><td><strong>Konta i sieć</strong></td><td>Publiczny broker MQTT HiveMQ (WebSocket <code>wss://broker.hivemq.com:8884/mqtt</code>) — bez własnego serwera i bez gwarancji SLA</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="starsze" aria-labelledby="starsze-title">
+    <div class="wrap">
+      <div class="section-head-row">
+        <div class="section-head">
+          <p class="eyebrow">Archiwum</p>
+          <h2 id="starsze-title">Starsze <span class="grad-text">wydania</span></h2>
+          <p class="lead">Poprzednie wersje Playera i Studia. Opisy zmian i pełne listy plików znajdziesz w changelogu.</p>
+        </div>
+        <a class="section-link" href="changelog.html">Pełny changelog <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Wersja</th><th>Data</th><th>Temat wydania</th><th>Pliki</th></tr></thead>
+          <tbody id="dl-older">
+            <tr><td colspan="4">Wczytywanie starszych wydań… <a href="https://github.com/HyperZmylka/flaruno/releases">Zobacz na GitHubie</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="weryfikacja" aria-labelledby="weryfikacja-title">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-copy">
+          <p class="eyebrow">Bezpieczeństwo</p>
+          <h2 id="weryfikacja-title">Sprawdź <span class="grad-text">SHA-256</span> samodzielnie</h2>
+          <p class="lead">Każde wydanie zawiera plik <code>SHA256SUMS.txt</code> z sumami wszystkich plików. Aktualizator pobiera wydanie z GitHuba przez HTTPS, a następnie porównuje sumy pobranych plików z tym plikiem, zanim je podmieni.</p>
+          <ul class="check-list">
+            <li><strong>Suma w changelogu</strong> — przy każdym pliku jest przycisk „Kopiuj SHA-256”</li>
+            <li><strong>Suma w wydaniu</strong> — <code>SHA256SUMS.txt</code> leży obok plików <code>.exe</code> na GitHub Releases</li>
+            <li><strong>Bez admina</strong> — pomocnik PowerShell podmienia pliki obok siebie po zamknięciu aplikacji</li>
+            <li><strong>Ręczna aktualizacja</strong> — <code>--update</code> działa z wiersza poleceń, a log trafia do <code>%TEMP%\flaruno-update-cli.log</code></li>
+          </ul>
+          <div class="hero-actions" style="margin-top:20px;margin-bottom:0">
+            <a class="btn btn-soft" href="artykul.html?wpis=aktualizacje-sha256">Poradnik: aktualizacje i SHA-256 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="split-visual">
+          <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><span class="code-title">Weryfikacja plików w PowerShell</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="powershell"># 1. Pobierz plik SHA256SUMS.txt z tego samego wydania co .exe
+# 2. W folderze z plikami otwórz PowerShell i sprawdź sumy:
+Get-FileHash .\flaruno-player.exe -Algorithm SHA256
+Get-FileHash .\flaruno-studio.exe -Algorithm SHA256
+
+# 3. Porównaj z zawartością SHA256SUMS.txt:
+Get-Content .\SHA256SUMS.txt
+
+# 4. Albo sprawdź automatycznie (PowerShell 5.1+):
+Get-Content .\SHA256SUMS.txt | ForEach-Object {
+  $hash, $name = $_ -split &#39;\s+&#39;, 2
+  $file = Get-FileHash &quot;.\$($name.Trim())&quot; -Algorithm SHA256
+  if ($file.Hash.ToLower() -eq $hash.ToLower()) { &quot;OK  $name&quot; } else { &quot;BŁĄD  $name&quot; }
+}</code></pre></div>
+          <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><span class="code-title">Aktualizacja z wiersza poleceń</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="powershell"># Aktualizacja z wiersza poleceń (bez otwierania okna):
+.\flaruno-player.exe --update
+
+# Wynik pracy aktualizatora:
+# %TEMP%\flaruno-update-cli.log</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Częste <span class="grad-text">pytania</span></h2>
+      </div>
+      <div class="faq"><details><summary>Czy FLARUNO jest darmowe?</summary><div class="faq-body"><p>Tak. Aplikacje FLARUNO są udostępniane na licencji MIT — możesz ich pobierać, używać i udostępniać. Pliki do pobrania i repozytorium znajdziesz na <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">GitHubie</a>.</p></div></details>
+        <details><summary>Czy potrzebuję konta, żeby zagrać?</summary><div class="faq-body"><p>Player przy pierwszym uruchomieniu prosi o zalogowanie się albo utworzenie konta. Konto bez e-maila zakładasz od razu (wystarczą dwa nicki i hasło). Konto z e-mailem wymaga potwierdzenia kodem, a wysyłka e-maili przez Brevo nie jest aktywna w wydaniu 0.12.0 — szczegóły opisuje <a href="player.html#konta">sekcja o kontach</a>.</p></div></details>
+        <details><summary>Czy potrzebuję serwera do multiplayera?</summary><div class="faq-body"><p>Nie. Player automatycznie łączy się z publicznym brokerem MQTT (HiveMQ). Gracze w tej samej grze widzą swoje pozycje i wspólny czat. To usługa bez SLA — szczegóły i ograniczenia opisuje <a href="player.html#multiplayer">sekcja o multiplayerze</a>.</p></div></details>
+        <details><summary>Dlaczego Windows SmartScreen ostrzega przy uruchomieniu?</summary><div class="faq-body"><p>Pliki <code>.exe</code> nie są podpisane certyfikatem. SmartScreen może pokazać ostrzeżenie przy pierwszym uruchomieniu — wybierz „Więcej informacji” → „Uruchom mimo to” albo sprawdź sumę SHA-256 i uruchom plik samodzielnie.</p></div></details>
+        <details><summary>Gdzie zapisują się gry i jak je przenieść?</summary><div class="faq-body"><p>Studio zapisuje gry w <code>Dokumenty\FLARUNO\games\&lt;id&gt;\game.json</code>. Możesz skopiować plik <code>game.json</code> na inny komputer albo opublikować grę w chmurze przyciskiem <strong>Opublikuj</strong>.</p></div></details>
+        <details><summary>Czy stare zapisy i konta nadal działają?</summary><div class="faq-body"><p>Zapisy gier ze starszych wersji działają — nowe pola (modele, teren, skrypty z Eksploratora) mają wartości domyślne. Konta zapisane w <code>accounts.json</code> z wersji 0.4.0 nie są przenoszone — trzeba założyć konto ponownie.</p></div></details>
+        <details><summary>Jak zaktualizować FLARUNO?</summary><div class="faq-body"><p>Aplikacja sprawdza GitHub Releases przy starcie i po kliknięciu przycisku z wersją. Po potwierdzeniu pobiera pliki, weryfikuje SHA-256 i uruchamia pomocnik PowerShell. Możesz też uruchomić <code>.\flaruno-player.exe --update</code>.</p></div></details></div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+      <div class="wrap">
+        <div class="card cta-band reveal">
+          <div>
+            <h2>Zacznij od <span class="grad-text">Studia</span> albo od razu <span class="grad-text">zagraj</span></h2>
+            <p>Masz już pliki? Sprawdź, jak budować światy w Studiu, jak pisać skrypty w JavaScript i Lua oraz jak działa multiplayer.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.12.0</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Kod na GitHubie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.12.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

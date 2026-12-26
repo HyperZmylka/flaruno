@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — FLARUNO</title>
+  <meta name="description" content="Historia wydań FLARUNO: opisy zmian, pliki do pobrania i sumy SHA-256 dla każdego wydania od Blockverse 0.2.0 do FLARUNO 0.12.0.">
+  <meta name="theme-color" content="#070812">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="Changelog — FLARUNO">
+  <meta property="og:description" content="Historia wydań FLARUNO: opisy zmian, pliki do pobrania i sumy SHA-256 dla każdego wydania od Blockverse 0.2.0 do FLARUNO 0.12.0.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/changelog.html">
+  <link rel="canonical" href="https://hyperzmylka.github.io/flaruno/changelog.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+  </defs></svg>
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.12.0 — Znajomi jak w Robloxie: panel znajomych, dołączanie do gier i ostatnio spotkani gracze</span><a class="newsbar-link" href="artykul.html?wpis=znajomi-jak-w-robloxie">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html" aria-current="page">Changelog</a>
+        <a href="player.html">Player</a>
+        <a href="studio.html">Studio</a>
+        <a href="skrypty.html">Skrypty</a>
+        <a href="pobierz.html">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ścieżka"><a href="index.html">Start</a><span class="sep">/</span><span>Changelog</span></nav>
+      <div class="hero-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="releaseCount">10</span> publicznych wydań</span><span class="badge badge-accent">Najnowsze: <span data-fill="latestTag">v0.12.0</span></span><span class="badge">Od Blockverse 0.2.0</span></div>
+      <h1>Changelog FLARUNO — <span class="grad-text">każde wydanie</span></h1>
+      <p class="lead">Pełna historia wydań Playera i Studia: od pierwszego publicznego Blockverse 0.2.0 (19 grudnia 2026) po FLARUNO 0.12.0. Przy każdym wydaniu znajdziesz opis zmian, pliki do pobrania i sumy SHA-256.</p>
+      <div class="anchor-chips"><a href="#v0-12-0">Najnowsze wydanie</a><a href="#v0-2-0">Pierwsze wydanie</a><a href="pobierz.html">Pobierz pliki</a><a href="artykul.html?wpis=start-strony">Witaj na stronie</a></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:18px" aria-label="Wydania">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="cl-filters" role="group" aria-label="Filtruj wydania według tagu"></div>
+        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="cl-search" type="search" placeholder="Szukaj w changelogu… (np. teren, skrypty)" aria-label="Szukaj w changelogu" autocomplete="off" data-site-search></label>
+      </div>
+      <p class="result-count" id="cl-count" aria-live="polite">Wczytywanie wydań…</p>
+      <div class="changelog-layout">
+        <aside class="release-rail" id="cl-rail" aria-label="Skrócona lista wydań">
+          <div class="rail-title">Wydania</div>
+          <p class="rail-note">Wczytywanie listy wydań…</p>
+        </aside>
+        <div class="changelog-main">
+          <div id="cl-list">
+            <noscript><p class="muted">Changelog wymaga JavaScriptu. Pełną listę wydań znajdziesz na <a href="https://github.com/HyperZmylka/flaruno/releases">GitHub Releases</a>.</p></noscript>
+          </div>
+          <div id="cl-empty" class="empty-state hidden">
+            <div class="empty-ico" aria-hidden="true">🔎</div>
+            <strong>Brak wydań spełniających kryteria</strong>
+            <span>Zmień tag albo wyczyść wyszukiwanie, żeby zobaczyć wszystkie wydania.</span>
+          </div>
+          <div class="callout blue">
+            <span class="callout-ico" aria-hidden="true">🔐</span>
+            <div>
+              <p><strong>Sumy SHA-256</strong> pochodzą z plików <code>SHA256SUMS.txt</code> dołączonych do wydań. Każdy plik <code>.exe</code> możesz też pobrać bezpośrednio z <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>. Jak sprawdzić sumę? Instrukcja jest w <a href="pobierz.html#weryfikacja">Pobierz → Weryfikacja</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.12.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

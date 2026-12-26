@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O projekcie — FLARUNO</title>
+  <meta name="description" content="O projekcie FLARUNO: architektura Rust + Tauri 2 + WebView2, technologie, bezpieczeństwo kont i chmury MQTT, plan rozwoju, historia wydań i licencja MIT.">
+  <meta name="theme-color" content="#070812">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="O projekcie — FLARUNO">
+  <meta property="og:description" content="O projekcie FLARUNO: architektura Rust + Tauri 2 + WebView2, technologie, bezpieczeństwo kont i chmury MQTT, plan rozwoju, historia wydań i licencja MIT.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/o-projekcie.html">
+  <link rel="canonical" href="https://hyperzmylka.github.io/flaruno/o-projekcie.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+  </defs></svg>
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.12.0 — Znajomi jak w Robloxie: panel znajomych, dołączanie do gier i ostatnio spotkani gracze</span><a class="newsbar-link" href="artykul.html?wpis=znajomi-jak-w-robloxie">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="player.html">Player</a>
+        <a href="studio.html">Studio</a>
+        <a href="skrypty.html">Skrypty</a>
+        <a href="pobierz.html">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Ścieżka"><a href="index.html">Start</a><span class="sep">/</span><span>O projekcie</span></nav>
+      <div class="hero-badges"><span class="badge badge-accent">Player + Studio</span><span class="badge badge-green"><span class="dot"></span> Licencja MIT</span><span class="badge">Rust + Tauri 2</span><span class="badge"><span data-fill="releaseCount">10</span> wydań</span></div>
+      <h1>O projekcie <span class="grad-text">FLARUNO</span></h1>
+      <p class="lead">FLARUNO to projekt dwóch aplikacji desktopowych do tworzenia i grania w światy 3D: <strong>Playera</strong> w stylu sklepu z grami i <strong>Studia</strong> w stylu edytora 3D. Poniżej znajdziesz architekturę, technologie, bezpieczeństwo, plan rozwoju i licencję.</p>
+      
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px" aria-labelledby="about-idea-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Idea</p>
+        <h2 id="about-idea-title">Od pomysłu do <span class="grad-text">dwóch aplikacji</span></h2>
+        <p class="lead">Projekt zaczął się jako Blockverse — od 0.2.0 jest publicznie wydawany na GitHubie, a od 0.10.0 działa pod marką FLARUNO. Wszystko, co potrzebne do gry i tworzenia, mieści się w dwóch plikach <code>.exe</code>.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card feature-card reveal">
+          <span class="ico-tile" aria-hidden="true">🎮</span>
+          <h3>Player</h3>
+          <p>Katalog gier w stylu sklepu z karuzelą polecanych światów, konta graczy, HUD z monetami i czatem, multiplayer bez serwera oraz aktualizacje z weryfikacją SHA-256.</p>
+          <a class="feature-link" href="player.html">Poznaj Playera <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="card feature-card reveal" data-delay="1">
+          <span class="ico-tile" aria-hidden="true">🛠️</span>
+          <h3>Studio</h3>
+          <p>Edytor 3D z wstążką narzędzi, gizmem Move/Rotate/Scale, Terrain Editorem, siedmioma kształtami modeli, Eksploratorem usług, edytorem skryptów i testem Play/Stop.</p>
+          <a class="feature-link" href="studio.html">Poznaj Studio <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="card feature-card reveal" data-delay="2">
+          <span class="ico-tile" aria-hidden="true">🧩</span>
+          <h3>Wspólny rdzeń</h3>
+          <p>Rust + Tauri 2 + WebView2. Player i Studio dzielą rdzeń <code>flaruno-core</code> i format zapisu <code>game.json</code>, więc gra zbudowana w Studiu od razu działa w Playerze.</p>
+          <a class="feature-link" href="skrypty.html">Skrypty i API <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architektura" aria-labelledby="about-arch-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Architektura</p>
+        <h2 id="about-arch-title">Jak to <span class="grad-text">ze sobą gra</span></h2>
+        <p class="lead">Aplikacje desktopowe są lekkimi powłokami Tauri: natywna warstwa w Rust obsługuje pliki, konta, aktualizator i okno, a interfejs oraz świat 3D renderują się w WebView2.</p>
+      </div>
+      <div class="card card-pad reveal">
+        <h3 style="margin-bottom:4px">Ścieżka gracza — Player</h3>
+        <div class="arch-flow">
+          <div class="arch-node"><span class="ico-tile t-sm" aria-hidden="true">🦀</span><strong>Tauri + Rust</strong><span>okno, pliki, konta, aktualizator</span></div>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <div class="arch-node"><span class="ico-tile t-sm t-blue" aria-hidden="true">🌐</span><strong>WebView2</strong><span>HTML/CSS/JS · Three.js · Fengari</span></div>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <div class="arch-node"><span class="ico-tile t-sm t-green" aria-hidden="true">☁️</span><strong>Chmura</strong><span>MQTT HiveMQ · GitHub Releases</span></div>
+        </div>
+      </div>
+      <div class="card card-pad reveal" style="margin-top:16px" data-delay="1">
+        <h3 style="margin-bottom:4px">Ścieżka twórcy — Studio</h3>
+        <div class="arch-flow">
+          <div class="arch-node"><span class="ico-tile t-sm t-pink" aria-hidden="true">🛠️</span><strong>Edytor 3D</strong><span>gizmo, bloki, modele, teren</span></div>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <div class="arch-node"><span class="ico-tile t-sm t-gold" aria-hidden="true">💾</span><strong>game.json</strong><span>Dokumenty\FLARUNO\games\&lt;id&gt;</span></div>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <div class="arch-node"><span class="ico-tile t-sm" aria-hidden="true">🎮</span><strong>Player / chmura</strong><span>--play &lt;id&gt; albo katalog MQTT</span></div>
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="card card-pad reveal">
+          <h3>Trzy warstwy jednego projektu</h3>
+          <ul class="check-list">
+            <li><strong>Rdzeń (<code>crates/core</code>)</strong> — model danych, magazyn gier, przykładowe światy, konta (walidacja, PBKDF2, e-mail), aktualizator.</li>
+            <li><strong>Aplikacje (<code>apps/player</code>, <code>apps/studio</code>)</strong> — powłoki Tauri 2 z uprawnieniami do plików, sieci i uruchamiania pomocnika aktualizacji.</li>
+            <li><strong>Interfejs (<code>apps/web/player</code>, <code>apps/web/studio</code>)</strong> — HTML/CSS/JS, Three.js do 3D, Fengari do Lua i wspólny <code>scripts-runtime.js</code>.</li>
+          </ul>
+        </div>
+        <div class="card card-pad reveal" data-delay="1">
+          <h3>Wspólny runtime skryptów</h3>
+          <p style="font-size:13.5px;color:#b4b7da;line-height:1.65"><code>scripts-runtime.js</code> jest identyczny w Playerze i Studiu. Obsługuje stare skrypty globalne JavaScript/Lua oraz skrypty z Eksploratora: <code>Script</code>, <code>LocalScript</code> i <code>ModuleScript</code> z API w stylu Robloxa — usługami, instancjami, zdarzeniami, <code>Vector3</code>, <code>Color3</code>, <code>task.*</code> i <code>require</code>.</p>
+          <div class="hero-actions" style="margin:16px 0 0">
+            <a class="btn btn-soft btn-sm" href="skrypty.html">Dokumentacja skryptów <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="technologie" aria-labelledby="about-tech-title">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Technologie</p>
+          <h2 id="about-tech-title">Rust, Tauri 2 i <span class="grad-text">otwarty web</span></h2>
+          <p class="lead">Nie ma tu własnego serwera ani bazy danych do utrzymania. Aplikacje łączą się z publicznym brokerem MQTT (HiveMQ) przez WebSocket i z GitHub Releases, a świat 3D renderuje Three.js w WebView2.</p>
+          <ul class="check-list">
+            <li><strong>Bez zewnętrznych CDN</strong> — biblioteki (Three.js, Fengari) są dołączone do aplikacji, więc interfejs działa offline</li>
+            <li><strong>Bez instalatora</strong> — przenośne pliki <code>.exe</code> dla Windows 10/11 x64 (wymagany WebView2 Runtime)</li>
+            <li><strong>Otwarte standardy</strong> — JSON, WebSocket/MQTT, Web Crypto, SHA-256</li>
+          </ul>
+          <div class="tech-chips">
+            <span>Rust</span><span>Tauri 2</span><span>WebView2</span><span>Three.js</span><span>JavaScript</span><span>Lua 5.3 (Fengari)</span><span>MQTT · HiveMQ</span><span>Web Crypto PBKDF2-SHA256</span><span>GitHub Releases</span><span>SHA-256</span><span>PowerShell</span><span>HTML/CSS</span><span>Node.js (testy i narzędzia)</span>
+          </div>
+        </div>
+        <div class="split-visual reveal" data-delay="1">
+          <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><span class="code-title">Struktura repozytorium</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="text">blockverse/ (repo: HyperZmylka/flaruno)
+├─ crates/core/          rdzeń: dane, magazyn, konta, e-mail, aktualizator
+├─ apps/player/          Tauri: Player
+├─ apps/studio/          Tauri: Studio
+├─ apps/server/          dawny serwer WebSocket (źródła, nie jest wydawany)
+├─ apps/web/player/      UI Playera + three.module.js + fengari-web.js
+├─ apps/web/studio/      UI Studia + three.module.js + fengari-web.js
+├─ tools/                generator strony, dane wydań, serwer podglądu
+└─ docs/                 strona WWW (GitHub Pages)</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bezpieczenstwo" aria-labelledby="about-sec-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Bezpieczeństwo i prywatność</p>
+        <h2 id="about-sec-title">Co warto wiedzieć, <span class="grad-text">zanim zagrasz</span></h2>
+        <p class="lead">FLARUNO jest szczere co do ograniczeń: korzysta z publicznego brokera i niepodpisanych plików <code>.exe</code>. Oto co z tego wynika i jak się chronimy.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card card-pad reveal">
+          <h3>🔐 Hasła i konta</h3>
+          <ul class="check-list">
+            <li>Hasło ma min. 4 znaki i nigdy nie opuszcza komputera — hash PBKDF2-SHA256 z 120 000 iteracji i losową solą 16 B liczy się lokalnie.</li>
+            <li>Do chmury trafia tylko sól i hash; logowanie porównuje je w stałym czasie.</li>
+            <li>Konto ma zwykły nick (może się powtarzać) i unikalny nick po małpie (login).</li>
+            <li>E-mail jest opcjonalny; kody 6-cyfrowe są ważne 10 min, maks. 5 prób, ponowne wysłanie po 45 s.</li>
+          </ul>
+        </div>
+        <div class="card card-pad reveal" data-delay="1">
+          <h3>🌐 Publiczny broker MQTT</h3>
+          <ul class="check-list">
+            <li>Katalog gier, pokoje multiplayera, czat, konta oraz znajomi i obecność korzystają z publicznego brokera HiveMQ (<code>wss://broker.hivemq.com:8884/mqtt</code>).</li>
+            <li>Rekordy kont (także e-mail, jeśli dodany) są jawne, a tematy MQTT może obserwować każdy — nie używaj ważnych haseł ani prywatnych adresów.</li>
+            <li>Świat i monety liczą się lokalnie u każdego gracza; wspólne są pozycje postaci i czat.</li>
+            <li>Publiczny broker nie daje SLA — plan rozwoju zakłada własną chmurę z sesjami i moderacją.</li>
+          </ul>
+        </div>
+        <div class="card card-pad reveal">
+          <h3>📦 Aktualizacje i pliki .exe</h3>
+          <ul class="check-list">
+            <li>Wydania pochodzą wyłącznie z GitHub Releases przez HTTPS.</li>
+            <li>Każde wydanie ma <code>SHA256SUMS.txt</code>; aktualizator weryfikuje sumy pobranych plików przed podmianą.</li>
+            <li>Pomocnik PowerShell podmienia pliki po zamknięciu aplikacji i nie potrzebuje uprawnień administratora, gdy folder jest zapisywalny.</li>
+            <li>Pliki <code>.exe</code> nie są podpisane certyfikatem — SmartScreen może ostrzec przy pierwszym uruchomieniu.</li>
+          </ul>
+        </div>
+        <div class="card card-pad reveal" data-delay="1">
+          <h3>✉️ Wysyłka e-maili (Brevo)</h3>
+          <p style="font-size:13.5px;color:#b4b7da;line-height:1.65">Kod wysyłki e-maili przez Brevo (<code>api.brevo.com</code>) jest gotowy, ale w wydaniu 0.12.0 <strong>nieaktywny</strong> — brakuje klucza API (<code>FLARUNO_BREVO_API_KEY</code>) i zweryfikowanego adresu nadawcy (<code>FLARUNO_MAIL_FROM</code>) w kompilacji. Konta bez e-maila działają od razu, a logowanie hasłem działa bez zmian.</p>
+          <div class="hero-actions" style="margin:16px 0 0">
+            <a class="btn btn-soft btn-sm" href="artykul.html?wpis=konta-e-mail-bezpieczenstwo">Więcej o kontach i e-mailach <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="split" style="margin-top:26px">
+        <div class="split-copy reveal">
+          <h3>Sprawdź sumę SHA-256 samodzielnie</h3>
+          <p class="muted" style="font-size:13.5px;line-height:1.65">Pobierz plik <code>SHA256SUMS.txt</code> z tego samego wydania co <code>.exe</code> i porównaj sumy. Ten skrypt PowerShell sprawdzi wszystkie pliki z listy i wypisze <code>OK</code> albo <code>BŁĄD</code>.</p>
+          <div class="hero-actions" style="margin:16px 0 0">
+            <a class="btn btn-soft btn-sm" href="pobierz.html#weryfikacja">Instrukcja weryfikacji <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="split-visual reveal" data-delay="1">
+          <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><span class="code-title">Weryfikacja SHA256SUMS.txt</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="powershell"># Każde wydanie ma SHA256SUMS.txt — sprawdzisz je w PowerShell:
+Get-Content .\SHA256SUMS.txt | ForEach-Object {
+  $hash, $name = $_ -split &#39;\s+&#39;, 2
+  $file = Get-FileHash &quot;.\$($name.Trim())&quot; -Algorithm SHA256
+  if ($file.Hash.ToLower() -eq $hash.ToLower()) { &quot;OK  $name&quot; } else { &quot;BŁĄD  $name&quot; }
+}</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plan" aria-labelledby="about-plan-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Plan rozwoju</p>
+        <h2 id="about-plan-title">Co dalej z <span class="grad-text">FLARUNO</span>?</h2>
+        <p class="lead">Pięć kierunków rozwoju po wydaniu 0.12.0. To plany bez sztywnych terminów — kolejność może się zmieniać. Szczegóły opisuje wpis <a href="artykul.html?wpis=plan-rozwoju">Co dalej z FLARUNO? Plan rozwoju</a>.</p>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-item reveal"><span class="roadmap-num">01</span><div><h3>Wspólny stan gry</h3><p>Dziś świat i monety liczą się lokalnie u każdego gracza, a wspólne są pozycje postaci i czat. Kolejnym krokiem jest autorytatywny serwer, który będzie pilnował zbierania monet, wyników i respawnu, a także umożliwi wspólne cele drużynowe.</p></div></div>
+        <div class="roadmap-item reveal" data-delay="1"><span class="roadmap-num">02</span><div><h3>Skrypty w rdzeniu Rusta</h3><p>Skrypty wykonują się teraz w WebView: JavaScript przez <code>new Function</code>, a Lua przez Fengari. Docelowo logika trafi do rdzenia w Rust (<code>rquickjs</code>, <code>mlua</code>) z piaskownicą i limitami czasu czy pamięci — to bezpieczniejsze i bardziej przewidywalne środowisko dla kodu gier.</p></div></div>
+        <div class="roadmap-item reveal" data-delay="2"><span class="roadmap-num">03</span><div><h3>Własna chmura i konta</h3><p>Multiplayer, katalog gier, konta oraz znajomi i obecność korzystają z publicznego brokera MQTT (HiveMQ). Własna chmura ma dać sesje i tokeny, moderację oraz bezpieczniejsze odzyskiwanie haseł.</p></div></div>
+        <div class="roadmap-item reveal" data-delay="3"><span class="roadmap-num">04</span><div><h3>Więcej funkcji edytora</h3><p>Studio ma już Move/Rotate/Scale, siedem kształtów modeli, Terrain Editor, Eksplorator i edytor skryptów. W planach są m.in. zaznaczanie obszaru, wgrywanie paczek oraz własne modele i dźwięki.</p></div></div>
+        <div class="roadmap-item reveal" data-delay="4"><span class="roadmap-num">05</span><div><h3>Instalator i podpis</h3><p>Pliki <code>.exe</code> nie są podpisane certyfikatem, więc SmartScreen może ostrzec przy pierwszym uruchomieniu. Docelowo wydania mają dostać podpisany instalator Windows i podpisane aktualizacje.</p></div></div>
+      </div>
+      <div class="callout" style="margin-top:20px">
+        <span class="callout-ico" aria-hidden="true">✉️</span>
+        <div><p><strong>Przy okazji: e-maile przez Brevo.</strong> Wysyłka kodów e-mail jest zaimplementowana, ale w wydaniu 0.12.0 nieaktywna — wystarczy zbudować wydanie z <code>FLARUNO_BREVO_API_KEY</code> i <code>FLARUNO_MAIL_FROM</code>, żeby logowanie kodem i potwierdzanie adresów zaczęły działać.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="wydania" aria-labelledby="about-timeline-title">
+    <div class="wrap">
+      <div class="grid grid-2" style="align-items:start">
+        <div class="reveal">
+          <p class="eyebrow">Historia</p>
+          <h2 id="about-timeline-title">Od Blockverse 0.2.0 do <span class="grad-text">FLARUNO 0.12.0</span></h2>
+          <p class="lead">Publiczne wydania pojawiają się na GitHubie od 19 grudnia 2026. Pełne opisy zmian, pliki i sumy SHA-256 znajdziesz w <a href="changelog.html">changelogu</a>.</p>
+          <div class="hero-actions" style="margin:18px 0 0">
+            <a class="btn btn-primary" href="changelog.html">Otwórz changelog <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>
+          </div>
+        </div>
+        <div class="card card-pad reveal" data-delay="1">
+          <div class="mini-timeline">
+            <div class="mini-timeline-item"><b>v0.12.0</b><span><strong>Znajomi jak w Robloxie</strong> — wysuwany panel z zakładkami, okno zmiany gry przy dołączaniu, ostatnio spotkani gracze i Znajomi online</span></div>
+            <div class="mini-timeline-item"><b>v0.11.0</b><span><strong>Znajomi w Playerze</strong> — zaproszenia po nicku, status online i gra, dołączanie do gier znajomych</span></div>
+            <div class="mini-timeline-item"><b>v0.10.0</b><span><strong>Skrypty w stylu Robloxa</strong> — API usług, instancji, zdarzeń, edytor skryptów i wydajność</span></div>
+            <div class="mini-timeline-item"><b>v0.8.0</b><span><strong>Nowy wygląd graczy i Player</strong> — palety strojów, karty, HUD z postępem monet i lista graczy</span></div>
+            <div class="mini-timeline-item"><b>v0.7.0</b><span><strong>Eksplorator jak w Roblox Studio</strong> — usługi, Script, LocalScript, ModuleScript i require</span></div>
+            <div class="mini-timeline-item"><b>v0.6.0</b><span><strong>Edytor 3D</strong> — Move/Rotate/Scale, modele, Terrain Editor, Play/Stop i publikacja</span></div>
+            <div class="mini-timeline-item"><b>v0.5.0</b><span><strong>Multiplayer bez serwera</strong> — pokoje gier, pozycje, wspólny czat i lista online</span></div>
+            <div class="mini-timeline-item"><b>v0.4.0</b><span><strong>Konta graczy i Player w stylu sklepu</strong> — nick po małpie, hasło, katalog w chmurze</span></div>
+            <div class="mini-timeline-item"><b>v0.3.0</b><span><strong>Marka FLARUNO</strong> — nowe nazwy, ikony i wydania <code>flaruno-player.exe</code> oraz <code>flaruno-studio.exe</code></span></div>
+            <div class="mini-timeline-item"><b>v0.2.0</b><span><strong>Blockverse</strong> — pierwsze publiczne wydanie z Playerem, Studiem i serwerem</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="licencja" aria-labelledby="about-license-title">
+    <div class="wrap">
+      <div class="card card-pad reveal">
+        <div class="split" style="align-items:center">
+          <div class="split-copy">
+            <p class="eyebrow">Licencja</p>
+            <h2 id="about-license-title">Aplikacje na <span class="grad-text">licencji MIT</span></h2>
+            <p class="lead">Pliki FLARUNO Player i FLARUNO Studio są udostępniane na licencji MIT — możesz ich używać, kopiować i udostępniać, także w projektach komercyjnych, pod warunkiem zachowania informacji o prawach autorskich i licencji. Kod źródłowy projektu jest prywatny; repozytorium na GitHubie zawiera stronę, wydania i zgłoszenia błędów.</p>
+            <div class="hero-actions" style="margin:18px 0 0">
+              <a class="btn btn-primary" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium na GitHubie ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Treść licencji MIT ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd ↗</a>
+            </div>
+          </div>
+          <div class="split-visual">
+            <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><span class="code-title">LICENSE</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="text">MIT License
+
+Copyright (c) 2026 HyperZmylka
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</code></pre></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+      <div class="wrap">
+        <div class="card cta-band reveal">
+          <div>
+            <h2>Zajrzyj w kod albo <span class="grad-text">zacznij tworzyć</span></h2>
+            <p>Pobierz Playera i Studio, przeczytaj dokumentację skryptów albo dołącz do projektu na GitHubie — zgłoszenia błędów i pomysły są mile widziane.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.12.0</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Kod na GitHubie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.12.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

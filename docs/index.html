@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLARUNO — Player i Studio: twórz i graj w światy 3D</title>
+  <meta name="description" content="FLARUNO to dwie aplikacje desktopowe: Player z katalogiem gier i multiplayerem oraz Studio — edytor 3D z terenem, modelami i skryptami w JavaScript i Lua w stylu Robloxa. Aktualności, changelog, dokumentacja API i pliki do pobrania.">
+  <meta name="theme-color" content="#070812">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="FLARUNO — Player i Studio: twórz i graj w światy 3D">
+  <meta property="og:description" content="Player w stylu sklepu z grami i Studio w stylu edytora 3D. Skrypty w JS i Lua w stylu Robloxa, multiplayer bez serwera, aktualizacje z SHA-256.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+  </defs></svg>
+
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.12.0 — Znajomi jak w Robloxie: panel znajomych, dołączanie do gier i ostatnio spotkani gracze</span><a class="newsbar-link" href="artykul.html?wpis=znajomi-jak-w-robloxie">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html" aria-current="page">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="player.html">Player</a>
+        <a href="studio.html">Studio</a>
+        <a href="skrypty.html">Skrypty</a>
+        <a href="pobierz.html">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <span class="badge badge-green"><span class="dot"></span> Najnowsze wydanie: <span data-fill="latestVersion">v0.12.0</span></span>
+              <span class="badge badge-accent">Player + Studio</span>
+              <span class="badge">Rust + Tauri 2</span>
+            </div>
+            <h1>Twórz i graj w światy 3D — <span class="grad-text">w dwóch aplikacjach desktopowych.</span></h1>
+            <p class="lead">FLARUNO łączy <strong>Player</strong> w stylu sklepu z grami z <strong>Studiem</strong> w stylu profesjonalnego edytora 3D. Buduj z bloków i modeli, rzeźbij teren, pisz skrypty w JavaScript i Lua w stylu Robloxa, testuj grę jednym klawiszem i zagraj ze znajomymi — bez hostowania serwera.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.12.0</span></a>
+              <a class="btn btn-ghost btn-lg" href="changelog.html">Zobacz changelog</a>
+              <a class="btn btn-soft btn-lg" href="skrypty.html">Skrypty i API</a>
+            </div>
+            <div class="hero-note">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 9-9"/></svg> Darmowe (licencja MIT)</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 9-9"/></svg> Windows 10/11 · WebView2</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 9-9"/></svg> Aktualizacje z SHA-256</span>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="app-window stage-studio">
+              <div class="window-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="window-title">FLARUNO Studio — Skarbowa Wyspa</span><span class="window-chip green">Play F5</span></div>
+              <div class="sw-tools">
+                <span class="tool active">Zaznacz <kbd>Q</kbd></span><span class="tool">Przesuń <kbd>W</kbd></span><span class="tool">Obróć <kbd>E</kbd></span><span class="tool">Skaluj <kbd>R</kbd></span><span class="tool">Buduj <kbd>B</kbd></span><em></em><span class="tool">Play <kbd>F5</kbd></span>
+              </div>
+              <div class="sw-body">
+                <div class="sw-explorer">
+                  <div class="sw-label">Eksplorator</div>
+                  <div class="sw-tree"><span class="dot c-v"></span> Workspace</div>
+                  <div class="sw-tree sel"><span class="dot c-y"></span> Skarbowa Wyspa</div>
+                  <div class="sw-tree indent"><span class="dot c-b"></span> Platforma</div>
+                  <div class="sw-tree indent"><span class="dot c-y"></span> Moneta_1</div>
+                  <div class="sw-tree"><span class="dot c-g"></span> Players</div>
+                  <div class="sw-tree"><span class="dot c-p"></span> ReplicatedStorage</div>
+                  <div class="sw-tree indent"><span class="dot c-g"></span> Nagroda</div>
+                  <div class="sw-tree"><span class="dot c-v"></span> ServerScriptService</div>
+                  <div class="sw-tree indent"><span class="dot c-b"></span> Platforma</div>
+                  <div class="sw-tree"><span class="dot c-p"></span> StarterGui</div>
+                </div>
+                <div class="sw-view">
+                  <div class="sw-grid"></div><div class="sw-sun"></div>
+                  <div class="sw-status">Tryb edycji · 3D</div>
+                  <div class="iso-cube" style="--s:62px;position:absolute;left:20%;bottom:24%;--c1:#fde68a;--c2:#f59e0b;--c3:#b45309"><i></i></div>
+                  <div class="iso-cube" style="--s:38px;position:absolute;left:56%;bottom:44%;--c1:#ddd6fe;--c2:#a78bfa;--c3:#6d28d9"><i></i></div>
+                  <div class="iso-cube" style="--s:26px;position:absolute;left:72%;bottom:26%;--c1:#bae6fd;--c2:#38bdf8;--c3:#0369a1"><i></i></div>
+                  <span class="coin-orb" style="left:42%;bottom:54%"></span>
+                  <span class="coin-orb" style="left:66%;bottom:64%"></span>
+                  <div class="sw-axis"><b></b></div>
+                </div>
+                <div class="sw-inspector">
+                  <div class="sw-label">Inspektor</div>
+                  <div class="sw-prop"><i>Nazwa</i><b>Platforma</b></div>
+                  <div class="sw-prop"><i>Pozycja</i><b>0, 4, 0</b></div>
+                  <div class="sw-prop"><i>Rozmiar</i><b>6 × 1 × 6</b></div>
+                  <div class="sw-prop"><i>Kolor</i><b>#5aaaff</b></div>
+                  <div class="sw-prop"><i>Skrypt</i><b>JavaScript</b></div>
+                </div>
+              </div>
+              <div class="sw-console"><code><em>12:04:31</em> Skrypt „Platforma” uruchomiony</code><code><em>12:04:32</em> Dołączył: LocalPlayer</code></div>
+            </div>
+
+            <div class="app-window stage-player">
+              <div class="window-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="window-title">FLARUNO Player</span><span class="window-chip">v0.12.0</span></div>
+              <div class="pw-body">
+                <aside class="pw-side"><div class="pw-logo">F</div><div class="pw-nav-dot active">⌂</div><div class="pw-nav-dot">▦</div><div class="pw-nav-dot">✦</div><div class="pw-avatar">K</div></aside>
+                <div class="pw-main">
+                  <div class="pw-search"><i></i><span>Szukaj gier…</span><kbd>Ctrl K</kbd></div>
+                  <div class="pw-hero"><div class="pw-hero-kicker">Polecane · z chmury</div><strong>Skarbowa Wyspa</strong><div class="pw-hero-sub">Zbierz monety i zwiedzaj wyspę</div><span class="pw-play">▶ Graj teraz</span><span class="pw-hero-emoji">🏝️</span></div>
+                  <div class="pw-cards">
+                    <div class="pw-card c1"><span>🌲</span><b>Leśna Polana</b><i>Natura · 12 monet</i></div>
+                    <div class="pw-card c2"><span>🌀</span><b>Neonowy Labirynt</b><i>Neon · 20 monet</i></div>
+                    <div class="pw-card c3"><span>🏜️</span><b>Pustynna Twierdza</b><i>Skarb · 16 monet</i></div>
+                  </div>
+                  <div class="pw-hud"><b>🪙 7 / 12</b><div class="pw-progress"><i></i></div><span class="pw-online">● 3 online</span></div>
+                </div>
+              </div>
+            </div>
+
+            <span class="float-chip chip-1"><i></i> Skrypty w stylu Robloxa</span>
+            <span class="float-chip green chip-2"><i></i> Multiplayer bez serwera</span>
+            <span class="float-chip gold chip-3"><i></i> 7 kształtów modeli 3D</span>
+            <span class="float-chip chip-4"><i></i> Teren 25×25 i pędzle</span>
+            <span class="hero-deco-cube deco-1 iso-cube"><i></i></span>
+            <span class="hero-deco-cube deco-2 iso-cube"><i></i></span>
+          </div>
+        </div>
+
+        <div class="stats-strip reveal">
+          <div class="stat"><div class="stat-value grad-text" data-fill="releaseCount">10</div><div class="stat-label">publicznych wydań na GitHubie — od Blockverse 0.2.0 do FLARUNO 0.12.0</div></div>
+          <div class="stat"><div class="stat-value grad-text" data-fill="latestVersion">v0.12.0</div><div class="stat-label">najnowsze wydanie (<span data-fill="latestDate">26 grudnia 2026</span>) z panelem znajomych, dołączaniem do gier i ostatnio spotkanymi graczami</div></div>
+          <div class="stat"><div class="stat-value">25×25</div><div class="stat-label">heightmapa terenu i 7 kształtów modeli 3D w edytorze Studia</div></div>
+          <div class="stat"><div class="stat-value">2</div><div class="stat-label">aplikacje .exe — Player i Studio, wspólny rdzeń i format zapisu gier</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Dwie aplikacje</p>
+          <h2>Jedno uniwersum, <span class="grad-text">dwa narzędzia</span></h2>
+          <p class="lead">Każda aplikacja to osobne okno <code>.exe</code> zbudowane w Rust i Tauri 2. Dzielą kod rdzenia i dane w <code>Dokumenty\FLARUNO</code>, więc gry tworzone w Studiu od razu działają w Playerze.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card app-card reveal">
+            <div class="app-card-head">
+              <span class="ico-tile" aria-hidden="true">🎮</span>
+              <div><h3>FLARUNO Player</h3><div class="sub">flaruno-player.exe · granie i katalog</div></div>
+            </div>
+            <p>Katalog gier lokalnych i opublikowanych w chmurze w stylu sklepu z grami — z karuzelą polecanych światów, filtrami i wyszukiwarką. Konto z dwoma nickami, wygląd postaci z palety nicku po małpie, HUD z monetami i czatem, znajomi w stylu Robloxa (panel z zakładkami i dołączanie do gier) oraz automatyczny multiplayer.</p>
+            <ul class="check-list">
+              <li><strong>Katalog gier</strong> — gry lokalne i z chmury, filtry, wyszukiwarka Ctrl+K oraz <code>/</code></li>
+              <li><strong>Światy 3D</strong> — bloki, monety, modele, teren i skrypty z Eksploratora</li>
+              <li><strong>Multiplayer i znajomi</strong> — panel znajomych, zaproszenia, status online, dołączanie do gier i wspólny czat bez hostowania serwera</li>
+              <li><strong>Konta</strong> — dwa nicki, hasło liczone lokalnie, opcjonalny e-mail</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="player.html">Poznaj Playera <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="pobierz.html">Pobierz .exe</a>
+            </div>
+          </div>
+          <div class="card app-card reveal" data-delay="1">
+            <div class="app-card-head">
+              <span class="ico-tile t-pink" aria-hidden="true">🛠️</span>
+              <div><h3>FLARUNO Studio</h3><div class="sub">flaruno-studio.exe · edytor 3D</div></div>
+            </div>
+            <p>Edytor 3D z wstążką narzędzi, własnym gizmo Move/Rotate/Scale, Terrain Edytorem i Eksploratorem w stylu Roblox Studio. Dodaj Script, LocalScript i ModuleScript w JavaScript lub Lua, sprawdź składnię, przetestuj grę przyciskiem Play i opublikuj ją w chmurze.</p>
+            <ul class="check-list">
+              <li><strong>Budowa</strong> — bloki, monety i 7 kształtów modeli 3D, w tym z kolizją</li>
+              <li><strong>Teren</strong> — heightmapa 25×25 z pędzlami Podnieś, Obniż, Wygładź, Maluj</li>
+              <li><strong>Skrypty</strong> — Eksplorator usług, edytor z autouzupełnianiem API i walidacją</li>
+              <li><strong>Play/Stop, zapis, publikacja</strong> — test w oknie Studia i gra od razu w Playerze</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="studio.html">Poznaj Studio <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="artykul.html?wpis=przewodnik-studio">Przewodnik po Studiu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" id="najnowsze" aria-labelledby="home-release-title">
+          <div class="wrap">
+            <div class="section-head-row reveal">
+              <div class="section-head">
+                <p class="eyebrow">Wydanie</p>
+                <h2 id="home-release-title">Najnowsze na <span class="grad-text">GitHub Releases</span></h2>
+                <p class="lead">Każde wydanie to pliki <code>.exe</code>, sumy SHA-256 i opis zmian. Poniżej najnowsze — pozostałe znajdziesz w changelogu.</p>
+              </div>
+              <a class="section-link" href="changelog.html">Wszystkie wydania <span aria-hidden="true">→</span></a>
+            </div>
+            <div id="home-release">
+              <div class="card card-pad"><p class="muted" style="margin:0">Wczytywanie najnowszego wydania… <a href="pobierz.html">Przejdź do pobierania</a> albo zobacz <a href="changelog.html">changelog</a>.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="home-features-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Co nowego w 0.12.0</p>
+          <h2 id="home-features-title">Znajomi jak w Robloxie, <span class="grad-text">panel pod ręką</span></h2>
+          <p class="lead">FLARUNO 0.12.0 przebudowuje znajomych w Playerze: wysuwany panel z zakładkami, dołączanie do gier z potwierdzeniem zmiany gry, sekcja Znajomi online i lista ostatnio spotkanych graczy. Wszystko z 0.11.0 i 0.10.0 nadal działa.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card feature-card reveal">
+            <span class="ico-tile" aria-hidden="true">🤝</span>
+            <h3>Panel znajomych</h3>
+            <p>Pigułka <strong>Znajomi</strong> w górnym pasku (z licznikiem online i zaproszeń) otwiera wysuwany panel z zakładkami <strong>Znajomi</strong>, <strong>Zaproszenia</strong> i <strong>Dodaj</strong> — nad każdym widokiem, także w grze.</p>
+            <a class="feature-link" href="player.html#znajomi">Jak działają znajomi <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="1">
+            <span class="ico-tile" aria-hidden="true">🎮</span>
+            <h3>Dołączanie z potwierdzeniem</h3>
+            <p>Przy znajomym w grze świeci się <strong>Dołącz</strong>. W tej samej grze od razu wracasz do wspólnego pokoju, w innej — pojawia się okno potwierdzenia zmiany gry z przyciskiem <strong>Zmień grę i dołącz</strong> (albo <strong>Zostań</strong>).</p>
+            <a class="feature-link" href="player.html#znajomi">Dołączanie do gier <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="2">
+            <span class="ico-tile" aria-hidden="true">🕘</span>
+            <h3>Ostatnio graliście razem</h3>
+            <p>Gracze spotkani w pokojach multiplayera trafiają na lokalną listę <strong>Ostatnio graliście razem</strong> — dodasz ich do znajomych jednym kliknięciem, bez wpisywania nicku.</p>
+            <a class="feature-link" href="artykul.html?wpis=znajomi-jak-w-robloxie">Przeczytaj wpis o 0.12.0 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="1">
+            <span class="ico-tile" aria-hidden="true">🟢</span>
+            <h3>Znajomi online na stronie głównej</h3>
+            <p>Sekcja <strong>Znajomi online</strong> na stronie Odkrywaj pokazuje, kto z Twoich znajomych właśnie gra, w co i pozwala dołączyć od razu. Na liście są grupy Grają teraz, Online i Offline oraz wyszukiwarka.</p>
+            <a class="feature-link" href="player.html#znajomi">Znajomi online <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="2">
+            <span class="ico-tile" aria-hidden="true">🧩</span>
+            <h3>API w stylu Robloxa</h3>
+            <p>Usługi <code>game.GetService</code>, <code>Instance.new</code>, zdarzenia, <code>Vector3</code> i <code>Color3</code>, <code>task.*</code>, <code>require</code> oraz <code>Players</code> — w JavaScript i Lua (od 0.10.0).</p>
+            <a class="feature-link" href="skrypty.html">Dokumentacja i przeglądarka API <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="3">
+            <span class="ico-tile" aria-hidden="true">🌐</span>
+            <h3>Multiplayer bez serwera</h3>
+            <p>Player sam łączy się z chmurą: pozycje graczy, wspólny czat i lista online w pokoju gry. Bez hostowania, bez wpisywania adresów — wystarczy ta sama gra.</p>
+            <a class="feature-link" href="player.html#multiplayer">Jak to działa <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+        <section class="section" aria-labelledby="home-news-title">
+          <div class="wrap">
+            <div class="section-head-row reveal">
+              <div class="section-head">
+                <p class="eyebrow">Aktualności</p>
+                <h2 id="home-news-title">Wiadomości i <span class="grad-text">poradniki</span></h2>
+                <p class="lead">Wydania, poradniki i ogłoszenia — wszystko po polsku, w jednym miejscu.</p>
+              </div>
+              <a class="section-link" href="aktualnosci.html">Wszystkie wpisy <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="home-news-grid" id="home-news">
+              <article class="card card-pad"><h3 style="margin-bottom:8px"><a href="artykul.html?wpis=znajomi-jak-w-robloxie">Znajomi jak w Robloxie: panel, dołączanie do gier i ostatnio spotkani gracze</a></h3><p class="muted" style="font-size:13.5px;margin:0">Wysuwany panel znajomych, okno zmiany gry i nowy widok Znajomych w wydaniu 0.12.0.</p></article>
+              <article class="card card-pad"><h3 style="margin-bottom:8px"><a href="artykul.html?wpis=znajomi-w-playerze">Znajomi w Playerze: zaproszenia, status online i dołączanie do gier</a></h3><p class="muted" style="font-size:13.5px;margin:0">Nowa zakładka Znajomi, status online i przycisk Dołącz w wydaniu 0.11.0.</p></article>
+              <article class="card card-pad"><h3 style="margin-bottom:8px"><a href="artykul.html?wpis=start-strony">Witaj na nowej stronie FLARUNO!</a></h3><p class="muted" style="font-size:13.5px;margin:0">Co znajdziesz na stronie i od czego zacząć.</p></article>
+            </div>
+          </div>
+        </section>
+    
+        <section class="section" aria-labelledby="home-scripts-title">
+          <div class="wrap">
+            <div class="split">
+              <div class="split-copy reveal">
+                <p class="eyebrow">Skrypty</p>
+                <h2 id="home-scripts-title">Skrypty w stylu Robloxa — <span class="grad-text">JavaScript i Lua</span></h2>
+                <p class="lead">Od 0.10.0 w Studiu i Playerze działają usługi, instancje, zdarzenia, <code>Vector3</code>, <code>Color3</code>, <code>task.*</code> i <code>require</code>. Stare API <code>game.say</code>, <code>spawnCoin</code> i <code>onUpdate</code> nadal działa — możesz łączyć obie rodziny w jednym skrypcie.</p>
+                <ul class="check-list">
+                  <li><strong>Script, LocalScript, ModuleScript</strong> — dodawane w Eksploratorze Studia, uruchamiane także w Playerze</li>
+                  <li><strong>Świat reaguje na żywo</strong> — <code>Instance.new("Part")</code> z <code>Parent = workspace</code> jest renderowany i ma kolizje</li>
+                  <li><strong>Dwa języki, jedno API</strong> — JavaScript w WebView oraz Lua 5.3 przez Fengari</li>
+                </ul>
+                <div class="hero-actions" style="margin-top:22px;margin-bottom:0">
+                  <a class="btn btn-primary" href="skrypty.html">Dokumentacja i API <span aria-hidden="true">→</span></a>
+                  <a class="btn btn-ghost" href="artykul.html?wpis=przewodnik-skrypty-roblox">Przewodnik po skryptach</a>
+                </div>
+              </div>
+              <div class="split-visual reveal" data-delay="1">
+                <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Script „Platforma” (ServerScriptService)</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">const Players = game.GetService(&quot;Players&quot;);
+    const RunService = game.GetService(&quot;RunService&quot;);
+    
+    const platform = Instance.new(&quot;Part&quot;);
+    platform.Name = &quot;Platforma&quot;;
+    platform.Size = new Vector3(6, 1, 6);
+    platform.Position = new Vector3(0, 4, 0);
+    platform.Color = Color3.fromRGB(90, 170, 255);
+    platform.Parent = workspace;
+    
+    Players.PlayerAdded.Connect((player) =&gt; print(&quot;Dołączył:&quot;, player.Name));
+    let angle = 0;
+    RunService.Heartbeat.Connect((dt) =&gt; {
+      angle += dt;
+      platform.Position = new Vector3(Math.sin(angle) * 3, 4, 0);
+    });
+    task.delay(1, () =&gt; print(&quot;Minęła sekunda od startu!&quot;));</code></pre></div>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <section class="section-sm">
+          <div class="wrap">
+            <div class="card cta-band reveal">
+              <div>
+                <h2>Gotowy zbudować <span class="grad-text">swój świat?</span></h2>
+                <p>Pobierz FLARUNO Player i Studio, zbuduj pierwszą grę w edytorze 3D i zagraj w nią ze znajomymi — bez hostowania serwera.</p>
+              </div>
+              <div class="cta-actions">
+                <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.12.0</span></a>
+                <a class="btn btn-ghost btn-lg" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Kod na GitHubie ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.12.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

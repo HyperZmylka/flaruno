@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLARUNO Player — katalog gier, światy 3D, multiplayer i znajomi</title>
+  <meta name="description" content="FLARUNO Player: katalog gier w stylu sklepu, światy 3D z blokami, monetami i terenem, konto z dwoma nickami, multiplayer bez serwera, panel znajomych z dołączaniem do gier i aktualizacje SHA-256.">
+  <meta name="theme-color" content="#070812">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="FLARUNO Player — katalog gier, światy 3D, multiplayer i znajomi">
+  <meta property="og:description" content="FLARUNO Player: katalog gier w stylu sklepu, światy 3D z blokami, monetami i terenem, konto z dwoma nickami, multiplayer bez serwera, panel znajomych z dołączaniem do gier i aktualizacje SHA-256.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/player.html">
+  <link rel="canonical" href="https://hyperzmylka.github.io/flaruno/player.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+  </defs></svg>
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.12.0 — Znajomi jak w Robloxie: panel znajomych, dołączanie do gier i ostatnio spotkani gracze</span><a class="newsbar-link" href="artykul.html?wpis=znajomi-jak-w-robloxie">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="player.html" aria-current="page">Player</a>
+        <a href="studio.html">Studio</a>
+        <a href="skrypty.html">Skrypty</a>
+        <a href="pobierz.html">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+      <div class="wrap">
+        <div class="page-hero-grid">
+          <div>
+            <nav class="breadcrumbs" aria-label="Ścieżka"><a href="index.html">Start</a><span class="sep">/</span><span>FLARUNO Player</span></nav>
+            <div class="hero-badges">
+              <span class="badge badge-accent">FLARUNO Player</span>
+              <span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.12.0</span></span>
+              <span class="badge">Windows 10/11 · WebView2</span>
+            </div>
+            <h1>Katalog gier, światy 3D i <span class="grad-text">multiplayer bez serwera</span></h1>
+            <p class="lead">FLARUNO Player to aplikacja w stylu sklepu z grami: karuzela polecanych światów, filtry i wyszukiwarka, konto z dwoma nickami, HUD z monetami i czatem, znajomi jak w Robloxie z panelem i dołączaniem do gier oraz gry tworzone w Studiu — także te opublikowane w chmurze.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz Playera</a>
+              <a class="btn btn-ghost btn-lg" href="studio.html">Poznaj Studio</a>
+              <a class="btn btn-soft btn-lg" href="skrypty.html">Skrypty i API</a>
+            </div>
+            <div class="anchor-chips">
+              <a href="#katalog">Katalog</a><a href="#granie">Granie i HUD</a><a href="#konta">Konta</a><a href="#multiplayer">Multiplayer</a><a href="#znajomi">Znajomi</a><a href="#wyglad">Wygląd postaci</a><a href="#aktualizacje">Aktualizacje</a><a href="#skroty">Skróty</a>
+            </div>
+          </div>
+          <div class="hero-art single" aria-hidden="true">
+            <div class="app-window stage-solo pw">
+              <div class="window-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="window-title">FLARUNO Player</span><span class="window-chip">v0.12.0</span></div>
+              <div class="pw-body">
+                <aside class="pw-side"><div class="pw-logo">F</div><div class="pw-nav-dot active">⌂</div><div class="pw-nav-dot">▦</div><div class="pw-nav-dot">✦</div><div class="pw-avatar">K</div></aside>
+                <div class="pw-main">
+                  <div class="pw-search"><i></i><span>Szukaj gier…</span><kbd>Ctrl K</kbd></div>
+                  <div class="pw-hero"><div class="pw-hero-kicker">Polecane · z chmury</div><strong>Skarbowa Wyspa</strong><div class="pw-hero-sub">Zbierz monety i zwiedzaj wyspę</div><span class="pw-play">▶ Graj teraz</span><span class="pw-hero-emoji">🏝️</span></div>
+                  <div class="pw-cards">
+                    <div class="pw-card c1"><span>🌲</span><b>Leśna Polana</b><i>Natura · 12 monet</i></div>
+                    <div class="pw-card c2"><span>🌀</span><b>Neonowy Labirynt</b><i>Neon · 20 monet</i></div>
+                    <div class="pw-card c3"><span>🏜️</span><b>Pustynna Twierdza</b><i>Skarb · 16 monet</i></div>
+                  </div>
+                  <div class="pw-hud"><b>🪙 7 / 12</b><div class="pw-progress"><i></i></div><span class="pw-online">● 3 online</span></div>
+                </div>
+              </div>
+            </div>
+            <span class="float-chip chip-1"><i></i> Katalog w stylu sklepu</span>
+            <span class="float-chip green chip-2"><i></i> Multiplayer automatyczny</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="katalog" aria-labelledby="player-katalog-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Odkrywaj</p>
+          <h2 id="player-katalog-title">Katalog gier w stylu <span class="grad-text">sklepu z grami</span></h2>
+          <p class="lead">Gry lokalne i opublikowane w chmurze w jednym miejscu. Okładki są generowane z gradientów, emoji i siatek, więc katalog działa nawet bez internetu.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="card feature-card reveal">
+          <span class="ico-tile" aria-hidden="true">🎠</span>
+          <h3>Karuzela światów</h3>
+          <p>Środkowa karta jest powiększona, sąsiednie wystają po bokach. Karuzela przewija się co ok. 7 s, pauzuje na hover/fokus i przy otwartym oknie lub grze. Przewijasz ją strzałkami, kropkami, klawiszami ←/→ albo klikając kartę z boku.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="1">
+          <span class="ico-tile" aria-hidden="true">🔎</span>
+          <h3>Filtry i wyszukiwarka</h3>
+          <p>Filtry <strong>Wszystkie</strong>, <strong>Oficjalne</strong>, <strong>Społeczność</strong> i <strong>Z chmury</strong>. Wyszukiwarka reaguje na <kbd>Ctrl+K</kbd> oraz klawisz <kbd>/</kbd>. Karty mają tag motywu, autora z awatarem w jego kolorach i plakietkę źródła.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="2">
+          <span class="ico-tile" aria-hidden="true">🖼️</span>
+          <h3>Szczegóły i uruchamianie</h3>
+          <p>Kliknięcie kafelka otwiera szczegóły: autora, źródło, tryb i sterowanie. Przycisk <strong>Graj teraz</strong> od razu uruchamia świat. Możesz też wrócić do własnych gier i przejść do Studia.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="3">
+          <span class="ico-tile" aria-hidden="true">☁️</span>
+          <h3>Lokalne i z chmury</h3>
+          <p>Gry z chmury mają plakietkę „z chmury” i uruchamiają się od razu z pobranymi danymi: blokami, monetami, modelami, terenem i skryptami z Eksploratora. Katalog jest scalany z grami lokalnymi.</p>
+          
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="granie" aria-labelledby="player-granie-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Rozgrywka</p>
+            <h2 id="player-granie-title">Świat 3D, monety i <span class="grad-text">czytelny HUD</span></h2>
+            <p class="lead">Każda gra to świat 3D z blokami, monetami, modelami i terenem. Cel zwykle polega na zebraniu monet — licznik postępu rośnie na pasku HUD, a po osiągnięciu celu pojawia się komunikat zwycięstwa.</p>
+            <ul class="check-list">
+              <li><strong>HUD gry</strong> — pasek postępu monet, przycisk <strong>online</strong> z listą graczy w pokoju (awatary w ich kolorach, znacznik „Ty”, przyciski <strong>Dodaj do znajomych</strong> / <strong>Akceptuj</strong> i plakietki <strong>Znajomy</strong> / <strong>Zaproszono</strong>), podpowiedź sterowania znikająca po ok. 9 s oraz czat</li>
+              <li><strong>Pauza</strong> — <kbd>Esc</kbd> pokazuje ekran pauzy ze statystykami (monety/cel, gracze online), przyciskiem <strong>Znajomi</strong> i rozpiską klawiszy; w pauzie klawisze nie sterują postacią, a <kbd>Esc</kbd> wraca do gry lub zamyka panel/okno</li>
+              <li><strong>Fizyka i kolizje</strong> — chodzenie po blokach, terenie i modelach z włączoną kolizją; skok ze sprężystym lądowaniem</li>
+              <li><strong>Skrypty z Eksploratora</strong> — Script, LocalScript i ModuleScript działają w Playerze tak samo jak w Studiu, a błędy trafiają na czat gry</li>
+            </ul>
+            <div class="hero-actions" style="margin-top:20px;margin-bottom:0">
+              <a class="btn btn-soft" href="skrypty.html">Dokumentacja skryptów <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="panel-visual" aria-hidden="true">
+              <div class="scene-floor"></div>
+              <span class="badge badge-accent scene-badge">Widok z gry</span>
+              <div class="iso-cube" style="--s:86px;position:absolute;left:16%;bottom:24%;--c1:#fde68a;--c2:#f59e0b;--c3:#b45309"><i></i></div>
+              <div class="iso-cube" style="--s:52px;position:absolute;left:52%;bottom:36%;--c1:#ddd6fe;--c2:#a78bfa;--c3:#6d28d9"><i></i></div>
+              <div class="iso-cube" style="--s:34px;position:absolute;left:72%;bottom:28%;--c1:#bae6fd;--c2:#38bdf8;--c3:#0369a1"><i></i></div>
+              <span class="coin-orb" style="left:38%;bottom:56%"></span>
+              <span class="coin-orb" style="left:64%;bottom:48%"></span>
+              <span class="coin-orb" style="left:78%;bottom:66%"></span>
+              <span class="float-chip" style="left:20px;top:58px;animation:none">🪙 7 / 12 monet</span>
+              <span class="float-chip green" style="left:22px;bottom:58px;animation:none">● 3 online</span>
+              <span class="scene-caption">Bloki · monety · HUD · czat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="konta" aria-labelledby="player-konta-title">
+      <div class="wrap">
+        <div class="split reverse">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Konto gracza</p>
+            <h2 id="player-konta-title">Dwa nicki, hasło liczone <span class="grad-text">lokalnie</span> i opcjonalny e-mail</h2>
+            <p class="lead">Konto FLARUNO ma zwykły nick widoczny w grze oraz unikalny nick po małpie, który służy do logowania. Hasło nigdy nie opuszcza komputera, a e-mail możesz dodać później.</p>
+            <ul class="check-list">
+              <li><strong>Nick</strong> — 2–20 znaków, może się powtarzać; widać go nad postacią i na czacie</li>
+              <li><strong>Nick po małpie</strong> — unikalny login <code>@nick</code>, 3–20 znaków: litery (także polskie), cyfry, kropka, kreska i podkreślnik, co najmniej jedna litera. Wielkość liter nie ma znaczenia. W formularzu jest przycisk <strong>Wylosuj</strong>.</li>
+              <li><strong>Hasło</strong> — min. 4 znaki; hash PBKDF2-SHA256 z 120 000 iteracji i losową solą 16 B liczony jest lokalnie. Do chmury trafia tylko sól i hash, a logowanie porównuje go stale-czasowo.</li>
+              <li><strong>E-mail (opcjonalnie)</strong> — 6-cyfrowy kod ważny 10 minut, maks. 5 prób i ponowne wysłanie po 45 s; jeden adres przypisany do jednego konta. Z e-mailem zalogujesz się kodem i ustawisz nowe hasło.</li>
+            </ul>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="panel-visual" aria-hidden="true">
+              <div class="scene-floor"></div>
+              <span class="badge badge-accent scene-badge">Konto gracza</span>
+              <div class="hash-box" style="position:relative;z-index:2;max-width:340px;margin:44px auto 50px;background:rgba(8,9,24,.82)">
+                <div class="dl-meta-list">
+                  <div><span>Nick w grze</span><span>Kuba</span></div>
+                  <div><span>Nick po małpie</span><span>@kuba_malpa</span></div>
+                  <div><span>E-mail</span><span>opcjonalny</span></div>
+                  <div><span>Hasło</span><span>PBKDF2 lokalnie</span></div>
+                  <div><span>Konto w chmurze</span><span>flaruno/v1/account/…</span></div>
+                </div>
+              </div>
+              <span class="scene-caption">Dwa nicki · hasło lokalnie · e-mail opcjonalny</span>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:26px">
+          <span class="callout-ico" aria-hidden="true">✉️</span>
+          <div>
+            <p><strong>Wysyłka e-maili w wydaniu 0.12.0 nie jest jeszcze aktywna.</strong> Ekrany i logika są gotowe, ale brakuje klucza API Brevo (<code>FLARUNO_BREVO_API_KEY</code>) i zweryfikowanego adresu nadawcy (<code>FLARUNO_MAIL_FROM</code>) w kompilacji. Konta bez e-maila działają od razu, a logowanie hasłem działa bez zmian. Szczegóły: <a href="artykul.html?wpis=konta-e-mail-bezpieczenstwo">Konta graczy, e-mail i bezpieczeństwo</a>.</p>
+          </div>
+        </div>
+        <div class="callout blue">
+          <span class="callout-ico" aria-hidden="true">🛡️</span>
+          <div>
+            <p><strong>Ważne dla bezpieczeństwa:</strong> konto i czat korzystają z publicznego brokera MQTT. Rekordy kont (w tym e-mail) są jawne, a ktoś znający temat może nadpisać cudzy rekord albo podać się za innego gracza. Nie używaj tu ważnych haseł ani adresu e-mail, którego nie chcesz upubliczniać. Konta z <code>accounts.json</code> z wersji 0.4.0 nie są przenoszone — trzeba założyć konto ponownie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="multiplayer" aria-labelledby="player-mp-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Razem w świecie</p>
+            <h2 id="player-mp-title">Multiplayer, który <span class="grad-text">włącza się sam</span></h2>
+            <p class="lead">Nie ma przycisku hostowania ani pola z adresem serwera. Po wejściu do gry Player łączy się z chmurą FLARUNO i pokazuje pozostałych graczy w tej samej grze oraz wspólny czat.</p>
+            <ul class="check-list">
+              <li><strong>Osobny pokój dla każdej gry</strong> — temat <code>flaruno/v1/rooms/&lt;id&gt;/events</code>; widzisz tylko osoby grające w tę samą grę (te same ID)
+              </li>
+              <li><strong>Co jest synchronizowane</strong> — pozycja i obrót postaci (ok. 12 razy na sekundę, z interpolacją), wspólny czat (limit 3 wiadomości na 4 s i 200 znaków) oraz dołączanie i wychodzenie graczy</li>
+              <li><strong>Bez serwera</strong> — publiczny broker HiveMQ przez bezpieczny WebSocket <code>wss://broker.hivemq.com:8884/mqtt</code>; działa za routerem i NAT-em</li>
+              <li><strong>Odporne na sieć</strong> — <code>hello</code>/<code>state</code>/<code>chat</code>/<code>bye</code>, odświeżanie stanu co ~1,2 s, reconnect po 1, 2, 4 i 8 s, potem co 15 s</li>
+            </ul>
+            <p class="muted" style="font-size:13.5px;margin-top:14px">Świat i monety są liczone lokalnie u każdego gracza — nie ma wspólnego, autorytatywnego stanu gry. Bez internetu świat działa dalej offline, a czat jest wyłączony. Publiczny broker nie daje SLA.</p>
+            <div class="hero-actions" style="margin-top:18px;margin-bottom:0">
+              <a class="btn btn-soft" href="artykul.html?wpis=multiplayer-bez-serwera">Jak działa multiplayer <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><span class="code-title">Komunikaty w pokoju (JSON)</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="text">// Temat pokoju: flaruno/v1/rooms/&lt;id gry&gt;/events (QoS 0)
+{&quot;t&quot;:&quot;hello&quot;,&quot;id&quot;:123,&quot;name&quot;:&quot;Kuba&quot;,&quot;monkey&quot;:&quot;kuba_malpa&quot;,&quot;x&quot;:0,&quot;y&quot;:3,&quot;z&quot;:0,&quot;ry&quot;:0}
+{&quot;t&quot;:&quot;state&quot;,&quot;id&quot;:123,&quot;name&quot;:&quot;Kuba&quot;,&quot;monkey&quot;:&quot;kuba_malpa&quot;,&quot;x&quot;:1.2,&quot;y&quot;:3,&quot;z&quot;:-0.4,&quot;ry&quot;:15}
+{&quot;t&quot;:&quot;chat&quot;,&quot;id&quot;:123,&quot;name&quot;:&quot;Kuba&quot;,&quot;monkey&quot;:&quot;kuba_malpa&quot;,&quot;text&quot;:&quot;Cześć!&quot;,&quot;at&quot;:1766610000000}
+{&quot;t&quot;:&quot;bye&quot;,&quot;id&quot;:123,&quot;name&quot;:&quot;Kuba&quot;,&quot;monkey&quot;:&quot;kuba_malpa&quot;}</code></pre></div>
+            <div class="table-wrap" style="margin-top:16px">
+              <table class="data-table" style="min-width:0">
+                <thead><tr><th>Typ</th><th>Rola</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="mono">hello</span></td><td>Nowy gracz oznajmia wejście; pozostali odpowiadają swoim <code>state</code></td></tr>
+                  <tr><td><span class="mono">state</span></td><td>Pozycja, obrót i nicki — wysyłane po wejściu i co ~1,2 s</td></tr>
+                  <tr><td><span class="mono">chat</span></td><td>Wiadomość czatu z nickiem, nickiem po małpie i znacznikiem czasu</td></tr>
+                  <tr><td><span class="mono">bye</span></td><td>Świadome wyjście z gry (MQTT wysyła je też przy nagłym zerwaniu)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="znajomi" aria-labelledby="player-friends-title">
+      <div class="wrap">
+        <div class="split reverse">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Znajomi</p>
+            <h2 id="player-friends-title">Znajomi jak w Robloxie i <span class="grad-text">wspólne granie</span></h2>
+            <p class="lead">Pigułka <strong>Znajomi</strong> w górnym pasku (z licznikiem online i czerwoną plakietką zaproszeń) otwiera wysuwany panel z zakładkami <strong>Znajomi</strong>, <strong>Zaproszenia</strong> i <strong>Dodaj</strong> — nad każdym widokiem, także w grze. Osobna zakładka <strong>Znajomi</strong> w menu po lewej pokazuje pełny widok z wyszukiwarką i podsumowaniem.</p>
+            <ul class="check-list">
+              <li><strong>Panel znajomych</strong> — w zakładce <strong>Znajomi</strong> wyszukiwarka (bez wielkości liter i polskich znaków), przypięte <strong>Zaproszenia do znajomych</strong> i grupy <strong>Grają teraz</strong>, <strong>Online</strong> oraz <strong>Offline</strong>; <kbd>Esc</kbd>, kliknięcie tła lub krzyżyk zamykają panel</li>
+              <li><strong>Dodawanie po nicku</strong> — w zakładce <strong>Dodaj</strong> wpisz <code>@nick</code> po małpce i kliknij <strong>Zaproś</strong>; Player sprawdza konto w chmurze i podpowiada, gdy nie ma takiego konta, gdy to Ty, gdy osoba jest już znajomym albo zaproszenie już czeka. Obok jest Twój nick z kopiowaniem i lista <strong>Ostatnio graliście razem</strong></li>
+              <li><strong>Zaproszenia</strong> — w zakładce <strong>Zaproszenia</strong> przychodzące można <strong>Zaakceptować</strong> lub <strong>Odrzucić</strong>, a wysłane <strong>Anulować</strong>; po akceptacji osoba od razu trafia na listy obu graczy</li>
+              <li><strong>Status na liście</strong> — <strong>Online w Playerze</strong>, <strong>Gra teraz w „…”</strong> z przyciskiem <strong>Dołącz</strong> albo <strong>Offline</strong>; przycisk <strong>Usuń</strong> wymaga potwierdzenia (drugi klik albo <kbd>Esc</kbd>)</li>
+              <li><strong>Dołącz z potwierdzeniem</strong> — w katalogu gra startuje od razu, w tej samej grze Player wznawia wspólny pokój, a w innej pyta oknem <strong>Dołączyć do gry „…”?</strong> z ostrzeżeniem, jaką grę opuścisz (<strong>Zmień grę i dołącz</strong> / <strong>Zostań</strong>)</li>
+              <li><strong>W grze i w pauzie</strong> — przycisk <strong>Znajomi</strong> na górnym pasku gry otwiera panel i pauzuje grę; w pauzie działa osobny przycisk, <kbd>Esc</kbd> zamyka tylko panel lub okno, a w liście graczy w HUD są <strong>Dodaj do znajomych</strong> / <strong>Akceptuj</strong> i plakietki <strong>Znajomy</strong> / <strong>Zaproszono</strong></li>
+              <li><strong>Znajomi online na stronie głównej</strong> — gdy znajomy gra, na stronie <strong>Odkrywaj</strong> pojawia się sekcja z kartami jego gry i przyciskiem <strong>Dołącz</strong></li>
+            </ul>
+            <p class="muted" style="font-size:13.5px;margin-top:14px"><strong>Dołącz</strong> uruchamia tę samą grę i wchodzi do jej pokoju. Pokój to identyfikator gry, więc jeśli znajomy gra w swoją nieopublikowaną grę, poproś go o publikację albo plik <code>game.json</code>. Lista <strong>Ostatnio graliście razem</strong> jest zapisywana lokalnie w Playerze i pokazuje graczy spotkanych w pokojach multiplayera.</p>
+            <div class="hero-actions" style="margin-top:18px;margin-bottom:0">
+              <a class="btn btn-soft" href="artykul.html?wpis=znajomi-jak-w-robloxie">Wpis o znajomych w 0.12.0 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="artykul.html?wpis=znajomi-w-playerze">Wpis o 0.11.0</a>
+            </div>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><span class="code-title">Znajomi w chmurze FLARUNO</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="text"># Chmura FLARUNO (MQTT, wiadomości retained)
+flaruno/v1/friends/&lt;nick&gt;            # lista znajomych
+flaruno/v1/friend-requests/&lt;do&gt;/&lt;od&gt; # zaproszenia
+flaruno/v1/friend-events/&lt;do&gt;/&lt;od&gt;   # odpowiedzi
+flaruno/v1/presence/&lt;nick&gt;           # obecność i gra</code></pre></div>
+            <div class="callout blue" style="margin-top:16px">
+              <span class="callout-ico" aria-hidden="true">🔐</span>
+              <div><p>Lista znajomych, zaproszenia i obecność są jawne — to publiczny broker MQTT jak cała chmura FLARUNO. Nie używaj znajomych do prywatnych rozmów ani ważnych danych.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wyglad" aria-labelledby="player-wyglad-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Postać</p>
+          <h2 id="player-wyglad-title">Wygląd postaci z <span class="grad-text">nicku po małpie</span></h2>
+          <p class="lead">Kolor stroju, skóry i włosów wynika z nicku po małpie, więc ta sama osoba wygląda tak samo u wszystkich graczy. Paleta <code>palettes.js</code> ma 8 strojów.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card feature-card reveal">
+          <span class="ico-tile" aria-hidden="true">🎨</span>
+          <h3>Strój i kolory</h3>
+          <p>Nick po małpie wybiera jeden z 8 strojów oraz odcienie skóry i włosów. Ten sam nick daje ten sam wygląd na każdym komputerze i w każdej grze — także u zdalnych graczy w multiplayerze.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="1">
+          <span class="ico-tile" aria-hidden="true">🙂</span>
+          <h3>Twarz i szczegóły</h3>
+          <p>Postać zbudowana jest z miękkich, zaokrąglonych brył: ma oczy z błyskiem, brwi, uśmiech i rumieńce, włosy z grzywką, bluzę z plecakiem, szelkami i emblematem, rękawy z mankietami, spodnie i buty z podeszwą.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="2">
+          <span class="ico-tile" aria-hidden="true">🏃</span>
+          <h3>Ruch i oznaczenia</h3>
+          <p>Animacje chodu i biegu, skok, sprężyste lądowanie oraz oddech na postoju. Lokalny gracz ma pierścień w kolorze stroju, a plakietka nad postacią pokazuje zwykły nick i <code>@nick</code> po małpie z akcentową kropką.</p>
+          
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aktualizacje" aria-labelledby="player-update-title">
+      <div class="wrap">
+        <div class="split reverse">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Aktualizacje</p>
+            <h2 id="player-update-title">Nowe wersje z <span class="grad-text">weryfikacją SHA-256</span></h2>
+            <p class="lead">Player sprawdza najnowsze wydanie na GitHubie przy starcie i po kliknięciu przycisku z wersją. Gdy jest nowsze, pokazuje opis zmian i przycisk <strong>Zainstaluj i uruchom ponownie</strong>.</p>
+            <ul class="check-list">
+              <li><strong>Pobranie</strong> — pliki <code>.exe</code> trafiają do folderu tymczasowego</li>
+              <li><strong>Weryfikacja</strong> — sumy SHA-256 są porównywane z <code>SHA256SUMS.txt</code> dołączonym do wydania</li>
+              <li><strong>Podmiana</strong> — pomocnik PowerShell podmienia pliki po zamknięciu aplikacji i uruchamia ją ponownie; nie wymaga administratora, jeśli folder jest zapisywalny</li>
+              <li><strong>Bez otwierania okna</strong> — <code>--update</code> uruchamia aktualizację z wiersza poleceń</li>
+            </ul>
+            <div class="hero-actions" style="margin-top:20px;margin-bottom:0">
+              <a class="btn btn-soft" href="pobierz.html#weryfikacja">Jak sprawdzić SHA-256 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="changelog.html">Changelog</a>
+            </div>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><span class="code-title">Aktualizacja Playera z wiersza poleceń</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="powershell">.\flaruno-player.exe --update
+
+# Log aktualizatora:
+# %TEMP%\flaruno-update-cli.log</code></pre></div>
+            <div class="callout blue" style="margin-top:16px">
+              <span class="callout-ico" aria-hidden="true">ℹ️</span>
+              <div><p>Pliki <code>.exe</code> nie są podpisane certyfikatem — SmartScreen może ostrzec przy pierwszym uruchomieniu. Integralność zapewniają HTTPS GitHuba i sumy SHA-256.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skroty" aria-labelledby="player-skroty-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Sterowanie</p>
+          <h2 id="player-skroty-title">Skróty klawiszowe <span class="grad-text">Playera</span></h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Akcja</th><th>Klawisze</th><th>Kiedy</th></tr></thead>
+            <tbody>
+              <tr><td>Ruch postaci</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>W grze</td></tr>
+              <tr><td>Skok</td><td><kbd>Spacja</kbd></td><td>W grze</td></tr>
+              <tr><td>Bieg</td><td><kbd>Shift</kbd></td><td>W grze</td></tr>
+              <tr><td>Kamera</td><td>mysz — kliknij widok, aby przechwycić kursor</td><td>W grze</td></tr>
+              <tr><td>Czat</td><td><kbd>Enter</kbd></td><td>W grze</td></tr>
+              <tr><td>Pauza / zwolnienie kursora</td><td><kbd>Esc</kbd></td><td>W grze</td></tr>
+              <tr><td>Wyszukiwarka gier</td><td><kbd>Ctrl+K</kbd> lub <kbd>/</kbd></td><td>W katalogu</td></tr>
+              <tr><td>Przewijanie karuzeli</td><td><kbd>←</kbd> <kbd>→</kbd>, kropki lub kliknięcie bocznej karty</td><td>W katalogu</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin-top:12px">Na ekranie pauzy znajdziesz też pełną rozpiskę klawiszy i statystyki gry.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="player-faq-title">Pytania o <span class="grad-text">Playera</span></h2>
+        </div>
+        <div class="faq"><details><summary>Czy mogę grać offline?</summary><div class="faq-body"><p>Tak — lokalne gry, światy i zapisy działają bez internetu. Internet jest potrzebny do katalogu w chmurze, multiplayera, kont i aktualizacji. Gdy nie ma połączenia z chmurą, gra działa dalej, a czat jest wyłączony z komunikatem.</p></div></details>
+        <details><summary>Jak zagrać ze znajomym?</summary><div class="faq-body"><p>Dodaj go w panelu <strong>Znajomi</strong> (pigułka na górnym pasku) i kliknij <strong>Dołącz</strong> przy statusie „Gra teraz w…”, albo po prostu wejdźcie do tej samej gry (to samo ID) — Player połączy was w jednym pokoju. Własną grę możesz opublikować w Studiu przyciskiem <strong>Opublikuj</strong> albo wysłać znajomemu plik <code>game.json</code>.</p></div></details>
+        <details><summary>Jak dodać znajomego?</summary><div class="faq-body"><p>Otwórz panel <strong>Znajomi</strong> i przejdź do zakładki <strong>Dodaj</strong>, wpisz unikalny nick po małpce drugiej osoby (np. <code>@malpa_kuba</code>) i kliknij <strong>Zaproś</strong>. Możesz też dodać znajomego z listy graczy w HUD gry przyciskiem <strong>Dodaj do znajomych</strong> albo z listy <strong>Ostatnio graliście razem</strong>. Gdy druga osoba zaakceptuje zaproszenie, od razu pojawicie się na swoich listach.</p></div></details>
+        <details><summary>Czy mogę dołączyć do gry znajomego?</summary><div class="faq-body"><p>Tak. Gdy znajomy gra, na liście znajomych widać status <strong>Gra teraz w „…”</strong> i przycisk <strong>Dołącz</strong> — Player uruchomi tę samą grę i wejdzie do jej pokoju. Jeśli to nieopublikowana gra znajomego, poproś go o publikację albo plik <code>game.json</code>.</p></div></details>
+        <details><summary>Co się stanie, gdy dołączę do gry znajomego, a sam gram w innej?</summary><div class="faq-body"><p>Player zapyta oknem <strong>Dołączyć do gry „…”?</strong> z ostrzeżeniem, jaką grę opuścisz. Przycisk <strong>Zmień grę i dołącz</strong> przechodzi do gry znajomego, a <strong>Zostań</strong>, <kbd>Esc</kbd> albo kliknięcie tła zostawiają Cię w obecnej grze. Gdy grasz w tej samej grze co znajomy, Player od razu wznawia wspólny pokój, a gdy jesteś w katalogu — gra startuje bez pytania.</p></div></details>
+        <details><summary>Skąd się bierze wygląd postaci?</summary><div class="faq-body"><p>Z nicku po małpie: paleta <code>palettes.js</code> wybiera strój, odcień skóry i włosów. Dzięki temu ta sama osoba wygląda tak samo u wszystkich graczy, a Ty możesz zmienić wygląd, zakładając konto z innym nickiem po małpie.</p></div></details>
+        <details><summary>Czy postęp monet jest wspólny dla wszystkich?</summary><div class="faq-body"><p>Nie. Świat i monety liczą się lokalnie u każdego gracza — wspólne są pozycje postaci i czat. Wspólny, autorytatywny stan gry to jeden z punktów <a href="artykul.html?wpis=plan-rozwoju">planu rozwoju</a>.</p></div></details></div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="wrap">
+        <div class="card cta-band reveal">
+          <div>
+            <h2>Zbuduj grę w Studiu i <span class="grad-text">zagraj w Playerze</span></h2>
+            <p>Studio zapisuje świat w formacie, który Player czyta od razu. Sprawdź możliwości edytora 3D, a potem zaproś znajomych do wspólnej rozgrywki.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.12.0</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Kod na GitHubie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.12.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
