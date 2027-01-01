@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLARUNO Studio — edytor 3D, MCP, teren, modele i skrypty</title>
+  <meta name="description" content="FLARUNO Studio: edytor 3D z nowym płaskim interfejsem i motywem czarnym lub jasnym, wstążką narzędzi, Move/Rotate/Scale, 7 kształtami modeli, Terrain Editorem, Eksploratorem, edytorem skryptów JavaScript oraz Lua z zakładkami, wstążką Skrypt i paletą poleceń i wbudowanym serwerem MCP dla Claude i ChatGPT.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="FLARUNO Studio — edytor 3D, MCP, teren, modele i skrypty">
+  <meta property="og:description" content="FLARUNO Studio: edytor 3D z nowym płaskim interfejsem i motywem czarnym lub jasnym, wstążką narzędzi, Move/Rotate/Scale, 7 kształtami modeli, Terrain Editorem, Eksploratorem, edytorem skryptów JavaScript oraz Lua z zakładkami, wstążką Skrypt i paletą poleceń i wbudowanym serwerem MCP dla Claude i ChatGPT.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/studio.html">
+  <link rel="canonical" href="https://hyperzmylka.github.io/flaruno/studio.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg?v=648ddb26ec" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=04849a1017">
+  <script src="assets/data.js?v=e8893ebe3e" defer></script>
+  <script src="assets/site.js?v=d34b68711c" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9.6 20 11.5l-6.1 1.9L12 19.5l-1.9-6.1L4 11.5l6.1-1.9z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3.5 6.5 11h3L5.5 16.5h13L14.5 11h3z"/><path d="M12 16.5v4"/></symbol>
+    <symbol id="i-swirl" viewBox="0 0 24 24"><path d="M12 12a2.2 2.2 0 1 0 2.2-2.2c-2.4 0-4.4 2-4.4 4.4s2.2 4.8 4.8 4.8 5.4-2.2 5.4-5.4-2.8-6.6-6.6-6.6-8 3.2-8 8.4"/></symbol>
+    <symbol id="i-dunes" viewBox="0 0 24 24"><path d="M3 18.5 9.5 8l4 6 2.5-3.5L21 18.5z"/><circle cx="17.5" cy="6" r="1.8"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M9 11h6M9 14h6M9 17h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19.5 6v5.5c0 4.2-2.8 7.3-7.5 9-4.7-1.7-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10.5h-17z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-.8 5.5-.4 8 1.2 2.5-1.6 5.2-2 8-1.2v13c-2.8-.8-5.5-.4-8 1.2-2.5-1.6-5.2-2-8-1.2z"/><path d="M12 6.7v13"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 17.5h6"/><path d="M10 20.5h4"/><path d="M8.2 14.2a6 6 0 1 1 7.6 0c-.5.5-.8 1.1-.8 1.8H9c0-.7-.3-1.3-.8-1.8z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 4 5.2 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.2-4-8.5s1.4-6.1 4-8.5z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a3.8 3.8 0 0 0 .6-7.5A5.8 5.8 0 0 0 6.9 9.6 4.5 4.5 0 0 0 7 18.5z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4.5 4.5h12l3 3v12h-15z"/><path d="M8 4.5v5h7v-5"/><rect x="8" y="13" width="8" height="6.5"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 3.5 8 4v9l-8 4-8-4v-9z"/><path d="m4.5 7.8 7.5 3.8 7.5-3.8"/><path d="M12 11.6V20"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5h4l10-10-4-4-10 10z"/><path d="m13 7 4 4"/></symbol>
+    <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M7 7V5.5h6V7"/><path d="M8.5 11h7M8.5 14.5h4.5"/></symbol>
+    <symbol id="i-ribbon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17"/><path d="M7 7.2h2M10.5 7.2h2M14 7.2h2"/><path d="M7 13.5h4M13 13.5h4M7 16.2h3"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="6.5" cy="10" r=".7" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r=".7" fill="currentColor" stroke="none"/><circle cx="13.5" cy="10" r=".7" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r=".7" fill="currentColor" stroke="none"/><path d="M6.5 14h11"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></symbol>
+    <symbol id="i-carousel" viewBox="0 0 24 24"><rect x="7.5" y="6" width="9" height="12" rx="1.5"/><path d="M4.5 9v6M19.5 9v6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-.9-.6-1.6-.6-2.3 0-.8.7-1.5 1.7-1.5h1.6a3.5 3.5 0 0 0 3.5-3.5c0-4.3-3.6-8-8-8z"/><circle cx="8" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="11" cy="7.2" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="8.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4.3 4.3 0 0 0 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3.5 12h4l2.5-6.5 4 13 2.5-6.5h4"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4.5 19.5 15 9"/><path d="m14 4 .9 2.1L17 7l-2.1.9L14 10l-.9-2.1L11 7l2.1-.9z"/><path d="m19 12 .7 1.6 1.6.7-1.6.7L19 16.6l-.7-1.6-1.6-.7 1.6-.7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3.5 8 4.2v8.6l-8 4.2-8-4.2V7.7z"/><path d="m4.2 7.9 7.8 4.1 7.8-4.1"/><path d="M12 12v8.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 4h5"/><path d="M10.5 4v5.5L5.5 18a1.5 1.5 0 0 0 1.3 2.2h10.4a1.5 1.5 0 0 0 1.3-2.2l-5-8.5V4"/><path d="M8 14.5h8"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M8.5 20h7M12 16v4"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="9.5" rx="4.5"/><path d="M8 10.5v3.5M6.2 12.2h3.6"/><circle cx="15.5" cy="11" r=".8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.2" r=".8" fill="currentColor" stroke="none"/></symbol>
+  </defs></svg>
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.15.0 — Nowy wygląd Playera i strony: monochromatycznie, ikony SVG zamiast emoji</span><a class="newsbar-link" href="artykul.html?wpis=nowy-wyglad-playera-i-strony">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="player.html">Player</a>
+        <a href="studio.html" aria-current="page">Studio</a>
+        <a href="skrypty.html">Skrypty</a>
+        <a href="pobierz.html">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+      <div class="wrap">
+        <div class="page-hero-grid">
+          <div>
+            <nav class="breadcrumbs" aria-label="Ścieżka"><a href="index.html">Start</a><span class="sep">/</span><span>FLARUNO Studio</span></nav>
+            <div class="hero-badges">
+              <span class="badge badge-accent">FLARUNO Studio</span>
+              <span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.15.0</span></span>
+              <span class="badge">Edytor 3D · MCP · Windows 10/11</span>
+            </div>
+            <h1>Edytor 3D z <span class="grad-text">MCP, Eksploratorem i skryptami</span></h1>
+            <p class="lead">FLARUNO Studio to dockowany edytor 3D w stylu Roblox Studio z nowym, płaskim interfejsem i motywem czarnym lub jasnym: wstążka narzędzi, własne gizmo Move/Rotate/Scale, Terrain Editor, siedem kształtów modeli, Eksplorator usług, edytor skryptów JavaScript oraz Lua z zakładkami, wstążką Skrypt, paletą poleceń i autouzupełnianiem API oraz wbudowany serwer MCP, dzięki któremu Claude tworzy gry w FLARUNO.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz Studio</a>
+              <a class="btn btn-ghost btn-lg" href="#edytor">Nowy edytor skryptów</a>
+              <a class="btn btn-soft btn-lg" href="artykul.html?wpis=nowy-edytor-skryptow">Wpis o 0.14.0</a>
+            </div>
+            <div class="anchor-chips">
+              <a href="#wstazka">Wstążka</a><a href="#wyglad">Nowy wygląd</a><a href="#mcp">MCP i Claude</a><a href="#przeksztalcanie">Move/Rotate/Scale</a><a href="#modele">Modele</a><a href="#teren">Teren</a><a href="#eksplorator">Eksplorator</a><a href="#edytor">Edytor skryptów</a><a href="#play">Play/Stop</a><a href="#zapis">Zapis i publikacja</a><a href="#skroty">Skróty</a>
+            </div>
+          </div>
+          <div class="hero-art single" aria-hidden="true">
+            <div class="app-window stage-solo sw">
+              <div class="window-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="window-title">FLARUNO Studio — Skarbowa Wyspa</span><span class="window-chip" style="margin-left:auto">MCP: gotowe</span><span class="window-chip green" style="margin-left:0">Play F5</span></div>
+              <div class="sw-tools">
+                <span class="tool active">Zaznacz <kbd>Q</kbd></span><span class="tool">Przesuń <kbd>W</kbd></span><span class="tool">Obróć <kbd>E</kbd></span><span class="tool">Skaluj <kbd>R</kbd></span><span class="tool">Buduj <kbd>B</kbd></span><em></em><span class="tool">Play <kbd>F5</kbd></span>
+              </div>
+              <div class="sw-body">
+                <div class="sw-explorer">
+                  <div class="sw-label">Eksplorator</div>
+                  <div class="sw-tree"><span class="dot c-v"></span> Workspace</div>
+                  <div class="sw-tree sel"><span class="dot c-y"></span> Skarbowa Wyspa</div>
+                  <div class="sw-tree indent"><span class="dot c-b"></span> Platforma</div>
+                  <div class="sw-tree indent"><span class="dot c-y"></span> Moneta_1</div>
+                  <div class="sw-tree"><span class="dot c-g"></span> Players</div>
+                  <div class="sw-tree"><span class="dot c-p"></span> ReplicatedStorage</div>
+                  <div class="sw-tree indent"><span class="dot c-g"></span> Nagroda</div>
+                  <div class="sw-tree"><span class="dot c-v"></span> ServerScriptService</div>
+                  <div class="sw-tree indent"><span class="dot c-b"></span> Platforma</div>
+                  <div class="sw-tree"><span class="dot c-p"></span> StarterGui</div>
+                </div>
+                <div class="sw-view">
+                  <div class="sw-grid"></div><div class="sw-sun"></div>
+                  <div class="sw-status">Tryb edycji · 3D</div>
+                  <div class="iso-cube" style="--s:62px;position:absolute;left:20%;bottom:24%"><i></i></div>
+                  <div class="iso-cube" style="--s:38px;position:absolute;left:56%;bottom:44%"><i></i></div>
+                  <div class="iso-cube" style="--s:26px;position:absolute;left:72%;bottom:26%"><i></i></div>
+                  <span class="coin-orb" style="left:42%;bottom:54%"></span>
+                  <span class="coin-orb" style="left:66%;bottom:64%"></span>
+                  <div class="sw-axis"><b></b></div>
+                </div>
+                <div class="sw-inspector">
+                  <div class="sw-label">Inspektor</div>
+                  <div class="sw-prop"><i>Nazwa</i><b>Platforma</b></div>
+                  <div class="sw-prop"><i>Pozycja</i><b>0, 4, 0</b></div>
+                  <div class="sw-prop"><i>Rozmiar</i><b>6 × 1 × 6</b></div>
+                  <div class="sw-prop"><i>Kolor</i><b>#a1a1aa</b></div>
+                  <div class="sw-prop"><i>Skrypt</i><b>JavaScript</b></div>
+                </div>
+              </div>
+              <div class="sw-console"><code><em>12:04:31</em> Skrypt „Platforma” uruchomiony</code><code><em>12:04:32</em> Dołączył: LocalPlayer</code></div>
+            </div>
+            <span class="float-chip chip-1"><i></i> Nowy wygląd i motyw jasny</span>
+            <span class="float-chip green chip-2"><i></i> MCP: Claude tworzy gry</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wstazka" aria-labelledby="studio-wstazka-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Interfejs</p>
+          <h2 id="studio-wstazka-title">Dockowany układ i <span class="grad-text">wstążka narzędzi</span></h2>
+          <p class="lead">Pasek menu (Plik, Edycja, Widok, Test, Pomoc) z podświetlanymi skrótami, wstążka z podpisami grup, pasek dokumentu z edytowalnym tytułem, kropką niezapisanych zmian i ID projektu. W menu <strong>Widok</strong> ukryjesz i pokażesz panele.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Grupa wstążki</th><th>Narzędzia</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gra</strong></td><td>Nowa gra oraz wczytanie gry z listy</td></tr>
+              <tr><td><strong>Przekształcanie</strong></td><td><strong>Zaznacz</strong> <kbd>Q</kbd> · <strong>Przesuń</strong> <kbd>W</kbd> · <strong>Obróć</strong> <kbd>E</kbd> · <strong>Skaluj</strong> <kbd>R</kbd></td></tr>
+              <tr><td><strong>Twórz</strong></td><td><strong>Buduj</strong> <kbd>B</kbd> · <strong>Moneta</strong> <kbd>C</kbd> · <strong>Model</strong> <kbd>M</kbd> · <strong>Teren</strong> <kbd>T</kbd> · <strong>Usuń</strong> <kbd>X</kbd></td></tr>
+              <tr><td><strong>Kamera i edycja</strong></td><td><strong>Cofnij</strong> <kbd>Ctrl+Z</kbd> · <strong>Wyśrodkuj</strong></td></tr>
+              <tr><td><strong>Zapis, publikacja i test</strong></td><td><strong>Zapisz</strong> <kbd>Ctrl+S</kbd> · <strong>Opublikuj</strong> · <strong>Player</strong> (zapisuje i otwiera grę w Playerze) · zielony <strong>Play</strong> <kbd>F5</kbd></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout blue">
+          <span class="callout-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span>
+          <div><p><strong>Trzy doki wokół widoku 3D:</strong> po lewej Eksplorator i Toolbox, na dole Konsola, Zasoby i Edytor skryptów, po prawej Inspektor z zakładkami <strong>Właściwości</strong>, <strong>Gra</strong> i <strong>Skrypty</strong>. Na dole paska stanu widać status, liczbę bloków, monet i modeli oraz skróty.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wyglad" aria-labelledby="studio-wyglad-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Nowy wygląd</p>
+          <h2 id="studio-wyglad-title">Płaski interfejs i <span class="grad-text">motyw jasny</span></h2>
+          <p class="lead">Wydanie 0.13.0 przebudowuje wygląd całego Studia — od wstążki i paneli po scenę 3D. Interfejs jest płaski i spokojniejszy: bez gradientów i zbędnych cieni, za to ze spójnymi promieniami, segmentowymi zakładkami i wyraźnym aktywnym stanem narzędzia.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card card-pad reveal">
+            <h3><svg class="ico" aria-hidden="true"><use href="#i-contrast"/></svg> Motyw czarny i jasny</h3>
+            <ul class="check-list">
+              <li>Przełącznik w pasku menu oraz pozycje <strong>Motyw czarny</strong> i <strong>Motyw jasny</strong> w menu <strong>Widok</strong>.</li>
+              <li>Wybór jest zapamiętywany i wczytuje się przed pierwszym rysowaniem okna — bez mignięcia.</li>
+              <li>Scena 3D, widżety, siatka i panele zmieniają kolorystykę razem z interfejsem.</li>
+            </ul>
+          </div>
+          <div class="card card-pad reveal" data-delay="1">
+            <h3><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg> Układ bez nakładania</h3>
+            <ul class="check-list">
+              <li>Bez nakładania i bez poziomego przewijania przy <strong>1024×640</strong> i <strong>1440×900</strong>.</li>
+              <li>Czytelny także przy <strong>912×670</strong> — węższe panele, skrócone podpisy, pełny pasek stanu.</li>
+              <li>Wszystkie dotychczasowe funkcje, skróty i elementy interfejsu działają bez zmian.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mcp" aria-labelledby="studio-mcp-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">MCP · Claude i ChatGPT</p>
+          <h2 id="studio-mcp-title">Uruchom Studio, napisz w Claude <span class="grad-text">„połącz się z FLARUNO”</span></h2>
+          <p class="lead">W Studiu działa wbudowany serwer <strong>MCP (Model Context Protocol)</strong>. Dzięki niemu Claude czyta i edytuje Twoje gry: buduje z bloków, ustawia monety i cel, dodaje modele 3D, rzeźbi teren i pisze skrypty w JavaScript albo Lua.</p>
+        </div>
+        <div class="split">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Najprościej</p>
+            <h3>Połączenie z Claude w dwóch krokach</h3>
+            <div class="steps" style="margin-top:14px">
+              <div class="step"><span class="step-num">1</span><div><h3>Otwórz Studio</h3><p>W tle startuje serwer MCP na <code>127.0.0.1</code> (domyślnie port <code>8788</code>, przy zajętym porcie kolejne z zakresu 8789–8797, na końcu port losowy), zawsze z tokenem. Studio samo dopisuje serwer <code>flaruno</code> do <strong>Claude Desktop</strong> (gdy jest zainstalowany) i <strong>Claude Code</strong>.</p></div></div>
+              <div class="step"><span class="step-num">2</span><div><h3>Napisz w Claude: „połącz się z FLARUNO”</h3><p>Claude uruchamia <code>flaruno-studio.exe --mcp</code> i widzi listę Twoich gier. Status połączenia pokazuje pasek stanu Studia (<strong>MCP: gotowe</strong>), a okno <strong>Pomoc → Połącz z Claude (MCP)…</strong> ma adres HTTP, token, status Claude Desktop i Claude Code, przycisk <strong>Połącz ponownie</strong> oraz sekcję dla ChatGPT.</p></div></div>
+            </div>
+            <p class="muted" style="font-size:13.5px;margin-top:14px">Token serwera HTTP znajdziesz w <code>%APPDATA%\com.flaruno.studio\mcp-token.txt</code> oraz w oknie MCP. Rejestracja jest idempotentna — kolejne uruchomienia Studia niczego nie nadpisują, a inne wpisy w konfiguracji Claude zostają nietknięte. Jeśli Claude Desktop był już otwarty, zrestartuj go po dodaniu wpisu.</p>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><span class="code-title">MCP w Studiu i z konsoli</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="powershell"># 1. Serwer HTTP Studia (wbudowany, startuje z aplikacją)
+http://127.0.0.1:8788/mcp        # POST /mcp + GET /health
+Authorization: Bearer &lt;token z mcp-token.txt&gt;
+
+# 2. To samo w konsoli — tryb MCP Studia bez okna (stdio)
+flaruno-studio.exe --mcp --dir &quot;Dokumenty\FLARUNO&quot;
+
+# 3. Samodzielna binarka z wydania (stdio albo HTTP)
+flaruno-mcp.exe
+flaruno-mcp.exe --http --host 127.0.0.1 --port 8788 --token &lt;dlugi-token&gt;</code></pre></div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:44px">
+          <p class="eyebrow">Narzędzia, zasoby i prompt</p>
+          <h2 id="studio-mcp-tools-title">15 narzędzi do <span class="grad-text">czytania i edytowania gier</span></h2>
+          <p class="lead">Serwer pracuje bezpośrednio na katalogu <code>Dokumenty\FLARUNO\games\&lt;id&gt;\game.json</code> — tych samych plikach, które otwiera Studio. Narzędzia mają polskie opisy i schematy argumentów, więc Claude wie, jak ich użyć.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Grupa</th><th>Narzędzia</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gry</strong></td><td><code>flaruno_list_games</code> (lista z liczbą bloków, monet, modeli i skryptów) · <code>flaruno_get_game</code> (pełny <code>game.json</code>) · <code>flaruno_create_game</code> · <code>flaruno_update_game</code> · <code>flaruno_delete_game</code> (z potwierdzeniem <code>confirm: true</code>) · <code>flaruno_check_game</code> (błędy, ostrzeżenia, statystyki)</td></tr>
+              <tr><td><strong>Świat</strong></td><td><code>flaruno_set_blocks</code> i <code>flaruno_remove_blocks</code> (tryby <code>add</code>/<code>replace</code>, kolory <code>#rrggbb</code>, do 256 bloków) · <code>flaruno_set_coins</code> (z celem gry) · <code>flaruno_set_models</code> (7 kształtów: sześcian, kula, walec, stożek, piramida, klin, torus) · <code>flaruno_set_terrain</code> (heightmapa albo generator: równina, równiny, wzgórza, góry, wydmy, szum)</td></tr>
+              <tr><td><strong>Skrypty</strong></td><td><code>flaruno_add_script</code> · <code>flaruno_update_script</code> · <code>flaruno_delete_script</code> (Script, LocalScript i ModuleScript w JavaScript albo Lua) · <code>flaruno_set_legacy_scripts</code> (stare skrypty globalne)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-3" style="margin-top:18px">
+          <div class="card feature-card reveal">
+          <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <h3>Zasoby</h3>
+          <p>Dokumentacja wprost w MCP: <code>flaruno://docs/guide</code> (przewodnik), <code>flaruno://docs/format</code> (format <code>game.json</code>) i <code>flaruno://docs/scripts</code> (API skryptów) oraz <code>flaruno://games/{id}</code> z pełną grą jako JSON.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="1">
+          <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-wand"/></svg></span>
+          <h3>Prompt stworz_gre</h3>
+          <p>Gotowy scenariusz z opcjonalnym tematem, który prowadzi Claude krok po kroku od pustego katalogu do gotowej gry: świat, monety, cel, modele, teren, skrypty i sprawdzenie błędów.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="2">
+          <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+          <h3>Zmiany z MCP na żywo</h3>
+          <p>Studio co ~2 s sprawdza pliki gier. Zmianę w otwartej grze — gdy nie masz niezapisanych zmian — wczytuje cicho z komunikatem i powiadomieniem. Nowa gra od razu pojawia się na liście, a przy Twoich niezapisanych zmianach Studio ostrzega, zanim Claude zdąży nadpisać plik.</p>
+          
+        </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:18px">
+          <div class="card card-pad reveal">
+            <h3><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg> ChatGPT przez tunel HTTPS</h3>
+            <p style="font-size:13.5px;color:var(--muted);line-height:1.65">ChatGPT przyjmuje zdalne serwery MCP po publicznym HTTPS z endpointem <code>/mcp</code>. Serwer FLARUNO może zostać na <code>127.0.0.1</code>, a tunel wystawia go na świat. Port, adres i token wbudowanego serwera znajdziesz w oknie MCP (sekcja „ChatGPT i inni klienci”). W ChatGPT dodaj własny łącznik MCP z adresem <code>https://&lt;losowa-nazwa&gt;.trycloudflare.com/mcp</code> i nagłówkiem <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+            <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><span class="code-title">Tunel do ChatGPT (cloudflared)</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="powershell">flaruno-mcp.exe --http --host 127.0.0.1 --port 8788 --token &lt;dlugi-losowy-token&gt;
+cloudflared tunnel --url http://127.0.0.1:8788</code></pre></div>
+          </div>
+          <div class="card card-pad reveal" data-delay="1">
+            <h3><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg> Protokół, tryby i bezpieczeństwo</h3>
+            <ul class="check-list">
+              <li><strong>Dwie ery MCP</strong> — starsza (<code>initialize</code>, wersje do <code>2025-11-25</code>) oraz nowoczesna, bezstanowa (<code>2026-07-28</code>: <code>server/discover</code>, <code>_meta</code>, nagłówki <code>MCP-Protocol-Version</code>, <code>Mcp-Method</code> i <code>Mcp-Name</code>).</li>
+              <li><strong>Transport</strong> — <code>flaruno-studio.exe --mcp [--dir &lt;katalog&gt;]</code> i samodzielny <code>flaruno-mcp.exe</code> mówią po stdio (JSON-RPC po jednej linii), a wbudowany serwer Studia i <code>flaruno-mcp.exe --http</code> po Streamable HTTP (<code>POST /mcp</code>, <code>GET /health</code>).</li>
+              <li><strong>Bezpieczeństwo</strong> — nasłuch domyślnie tylko na loopbacku, token 48 znaków hex, limity rozmiaru żądań i sprawdzanie <code>Origin</code> (loopback, Claude, ChatGPT i ewentualne <code>--allow-origin</code>).</li>
+              <li><strong>Opcjonalny <code>flaruno-mcp.exe</code></strong> — ten sam serwer bez okna Studia, do pobrania od wydania 0.13.0; do pracy ze Studiem nie jest potrzebny.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout blue" style="margin-top:20px">
+          <span class="callout-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <div><p><strong>Jedna strona naraz:</strong> gdy masz w otwartej grze niezapisane zmiany, a MCP zmieni plik na dysku, Studio pokazuje ostrzeżenie. Zapisz wtedy swoje zmiany albo je porzuć — zapis Studia może nadpisać to, co zdążył zapisać Claude.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="przeksztalcanie" aria-labelledby="studio-transform-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Gizmo 3D</p>
+            <h2 id="studio-transform-title">Przesuń, obróć i skaluj <span class="grad-text">w widoku 3D</span></h2>
+            <p class="lead">Zaznaczony obiekt (model, monetę lub blok) przekształcasz własnym gizmem 3D. Te same wartości możesz wpisać w panelu <strong>Właściwości</strong>.</p>
+            <ul class="check-list">
+              <li><strong>Przesuń</strong> (<kbd>W</kbd>) — strzałki osi X/Y/Z przesuwają po jednej osi, a środkowa kula swobodnie w poziomie; bloki i monety ruszają też strzałki klawiatury</li>
+              <li><strong>Obróć</strong> (<kbd>E</kbd>) — trzy pierścienie X/Y/Z obracają model co 1°</li>
+              <li><strong>Skaluj</strong> (<kbd>R</kbd>) — uchwyty osi skalują pojedynczą oś, środkowy sześcian wszystkie naraz (zakres 0,1–8)</li>
+              <li><strong>Cofnij</strong> (<kbd>Ctrl+Z</kbd>) — obejmuje przekształcenia, dodawanie, usuwanie, edycję właściwości i całe pociągnięcie pędzla terenu</li>
+              <li><strong>Duplikuj i usuń</strong> — <kbd>Ctrl+D</kbd> kopiuje zaznaczony obiekt, <kbd>Del</kbd> go usuwa, a <kbd>F2</kbd> zmienia nazwę</li>
+            </ul>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="panel-visual" aria-hidden="true">
+              <div class="scene-floor"></div>
+              <span class="badge badge-accent scene-badge">Gizmo: Przesuń</span>
+              <div class="iso-cube" style="--s:92px;position:absolute;left:38%;bottom:24%"><i></i></div>
+              <span class="float-chip" style="left:22px;top:58px;animation:none">X → prawo</span>
+              <span class="float-chip green" style="right:22px;top:58px;animation:none">Y ↑ góra</span>
+              <span class="float-chip gold" style="left:24px;bottom:58px;animation:none">Z ↙ głębia</span>
+              <span class="scene-caption">Q · W · E · R</span>
+            </div>
+            <div class="grid grid-3" style="margin-top:14px">
+              <div class="card card-pad" style="padding:14px 16px"><strong style="display:block;font-size:13px">Przesuń</strong><span class="muted" style="font-size:12px">osie + środek</span></div>
+              <div class="card card-pad" style="padding:14px 16px"><strong style="display:block;font-size:13px">Obróć</strong><span class="muted" style="font-size:12px">3 pierścienie, 1°</span></div>
+              <div class="card card-pad" style="padding:14px 16px"><strong style="display:block;font-size:13px">Skaluj</strong><span class="muted" style="font-size:12px">0,1–8 na osi</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modele" aria-labelledby="studio-modele-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Budowa świata</p>
+          <h2 id="studio-modele-title">Bloki, monety i <span class="grad-text">7 kształtów modeli 3D</span></h2>
+          <p class="lead"><strong>Buduj</strong> (<kbd>B</kbd>) stawia bloki na siatce z palety 15 kolorów. <strong>Model</strong> (<kbd>M</kbd>) dodaje bryłę o wybranym kształcie, kolorze, obrocie i skali. Model z włączoną kolizją jest solidną bryłą, po której można chodzić.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="card feature-card reveal">
+          <span class="ico-tile" aria-hidden="true">01</span>
+          <h3>Sześcian</h3>
+          <p>Klasyczny klocek — do budowy ścian, podłóg i platform.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="1">
+          <span class="ico-tile" aria-hidden="true">02</span>
+          <h3>Kula</h3>
+          <p>Bryła obrotowa z kolizją opartą na kuli — idealna na planety, kule i dekoracje.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="2">
+          <span class="ico-tile" aria-hidden="true">03</span>
+          <h3>Walec</h3>
+          <p>Kolisty słupek albo podstawa — z własnym kształtem, kolorem i skalą.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="3">
+          <span class="ico-tile" aria-hidden="true">04</span>
+          <h3>Stożek</h3>
+          <p>Zwężająca się bryła — wieże, dachy, drzewa i oznaczniki.</p>
+          
+        </div>
+          <div class="card feature-card reveal">
+          <span class="ico-tile" aria-hidden="true">05</span>
+          <h3>Piramida</h3>
+          <p>Czworokątna podstawa i ostry wierzchołek — piramidy, dachy, kryształy.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="1">
+          <span class="ico-tile" aria-hidden="true">06</span>
+          <h3>Klin</h3>
+          <p>Rampa lub skarpa — Shape z kolizją ułatwia budowę skosów.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="2">
+          <span class="ico-tile" aria-hidden="true">07</span>
+          <h3>Torus</h3>
+          <p>Pierścieniowa bryła — obręcze, bramy i dekoracyjne łuki.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="3">
+          <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span>
+          <h3>Kolizja i właściwości</h3>
+          <p>Każdy model ma nazwę, kolor, kształt, pozycję, obrót, skalę i przełącznik <strong>Kolizja (solidna bryła)</strong>. Wszystko zmienisz w Inspektorze → Właściwości.</p>
+          
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teren" aria-labelledby="studio-teren-title">
+      <div class="wrap">
+        <div class="split reverse">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Terrain Editor</p>
+            <h2 id="studio-teren-title">Rzeźbij teren <span class="grad-text">czterema pędzlami</span></h2>
+            <p class="lead">Teren to heightmapa 25×25 na obszarze 24×24 jednostek (wysokość 0–12). Przy pierwszym malowaniu tworzy się automatycznie, a <strong>Usuń teren</strong> wraca do płaskiej planszy.</p>
+            <ul class="check-list">
+              <li><strong>Tryby</strong> — Podnieś, Obniż, Wygładź (wyrównuje wysokości sąsiadów) i Maluj (koloruje teren wybranym kolorem)</li>
+              <li><strong>Pędzel</strong> — rozmiar 1–5 i siła 0,2–1,5; działa niezależnie od bloków i modeli, a nad blokami unosi się wskaźnik</li>
+              <li><strong>Cofanie</strong> — całe pociągnięcie pędzla cofa jedno <kbd>Ctrl+Z</kbd></li>
+              <li><strong>Zapis i gra</strong> — teren i modele zapisują się w <code>game.json</code> i są renderowane w teście Play/Stop oraz w Playerze; po terenie można chodzić</li>
+            </ul>
+            <div class="hero-actions" style="margin-top:20px;margin-bottom:0">
+              <a class="btn btn-soft" href="artykul.html?wpis=przewodnik-studio">Przewodnik po Studiu <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="panel-visual" aria-hidden="true">
+              <div class="scene-floor"></div>
+              <span class="badge badge-accent scene-badge">Teren 25×25</span>
+              <div class="iso-cube" style="--s:78px;position:absolute;left:18%;bottom:28%"><i></i></div>
+              <div class="iso-cube" style="--s:54px;position:absolute;left:44%;bottom:38%"><i></i></div>
+              <div class="iso-cube" style="--s:38px;position:absolute;left:64%;bottom:30%"><i></i></div>
+              <span class="float-chip" style="left:22px;top:58px;animation:none">Podnieś</span>
+              <span class="float-chip green" style="left:118px;top:58px;animation:none">Obniż</span>
+              <span class="float-chip gold" style="left:214px;top:58px;animation:none">Wygładź</span>
+              <span class="float-chip" style="left:22px;bottom:58px;animation:none">Maluj</span>
+              <span class="scene-caption">Rozmiar 1–5 · siła 0,2–1,5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eksplorator" aria-labelledby="studio-eksplorator-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Eksplorator</p>
+          <h2 id="studio-eksplorator-title">Świat jako drzewo <span class="grad-text">usług</span></h2>
+          <p class="lead">Eksplorator pokazuje świat jak w Roblox Studio: usługi, obiekty na mapie i skrypty. Wyszukiwarka filtruje także zwinięte gałęzie, a menu kontekstowe (PPM) i przycisk <strong>+</strong> służą do zarządzania skryptami.</p>
+        </div>
+        <div class="service-grid">
+          <div class="service-tile"><code>Workspace</code><span>Bloki, monety, modele i informacja o terenie. Kliknięcie obiektu zaznacza go na scenie i pokazuje właściwości.</span></div>
+          <div class="service-tile"><code>Players</code><span>Gracze; w teście Play pojawia się <code>LocalPlayer</code>, a po Stopie znika.</span></div>
+          <div class="service-tile"><code>Lighting</code><span>Oświetlenie sceny widoczne w widoku 3D, w Play i w Playerze.</span></div>
+          <div class="service-tile"><code>ReplicatedStorage</code><span>Wspólne obiekty i ModuleScripty, np. <code>Nagroda</code> lub <code>LuaMod</code>.</span></div>
+          <div class="service-tile"><code>ServerScriptService</code><span>Skrypty Script i stare skrypty globalne JS/Lua.</span></div>
+          <div class="service-tile"><code>StarterGui</code><span>Interfejsy i logika po stronie gracza — LocalScript.</span></div>
+        </div>
+        <div class="grid grid-2" style="margin-top:18px">
+          <div class="card card-pad reveal">
+            <h3 style="margin-bottom:8px">Dodawanie i porządkowanie skryptów</h3>
+            <ul class="check-list">
+              <li>Przycisk <strong>+</strong> w nagłówku Eksploratora albo PPM na usłudze dodaje <strong>Script</strong>, <strong>LocalScript</strong> lub <strong>ModuleScript</strong> w JavaScript albo Lua.</li>
+              <li>Nowy skrypt od razu otwiera się w edytorze, a nazwy są unikalne (zajęta dostaje sufiks <code> 2</code>, <code> 3</code>…).</li>
+              <li>PPM na skrypcie: otwórz, zmień nazwę (<kbd>F2</kbd>), duplikuj (<kbd>Ctrl+D</kbd>), przenieś do innej usługi, włącz/wyłącz, usuń (<kbd>Del</kbd> — przy niepustym kodzie z potwierdzeniem).</li>
+              <li>Inspektor pozwala zmienić nazwę, typ, język, usługę-rodzic i przełącznik włączony. Wyłączony skrypt ma plakietkę <code>OFF</code> i nie startuje.</li>
+            </ul>
+          </div>
+          <div class="table-wrap reveal" data-delay="1">
+            <table class="data-table" style="min-width:0">
+              <thead><tr><th>Typ skryptu</th><th>Rola</th><th>Domyślna usługa</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Script</strong></td><td>Logika serwerowa — startuje na starcie gry</td><td><span class="mono">ServerScriptService</span></td></tr>
+                <tr><td><strong>LocalScript</strong></td><td>Logika gracza — startuje po skryptach Script</td><td><span class="mono">StarterGui</span></td></tr>
+                <tr><td><strong>ModuleScript</strong></td><td>Kod wielokrotnego użytku — nie startuje sam, ładuje go <code>require("Nazwa")</code></td><td><span class="mono">ReplicatedStorage</span></td></tr>
+              </tbody>
+            </table>
+            <div class="callout blue" style="margin:16px 12px 12px">
+              <span class="callout-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span>
+              <div><p>Skrypty z Eksploratora zapisują się w <code>game.json</code> i działają w Playerze. Pełne API opisuje strona <a href="skrypty.html">Skrypty i API</a>.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="edytor" aria-labelledby="studio-edytor-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Edytor skryptów</p>
+            <h2 id="studio-edytor-title">Edytor z <span class="grad-text">zakładkami, wstążką Skrypt i paletą poleceń</span></h2>
+            <p class="lead">Wydanie 0.14.0 przebudowuje edytor skryptów w dolnym panelu Studia (albo w Inspektorze → Skrypty). Skrypty otwierają się w zakładkach, a gdy edytor jest widoczny, główna wstążka ustępuje miejsca wstążce <strong>Skrypt</strong>. Wszystko po polsku, w płaskim stylu Studia i w obu motywach.</p>
+            <ul class="check-list">
+              <li><strong>Zakładki otwartych skryptów</strong> — ikona typu, plakietka języka, kropka niezapisanych zmian i <strong>×</strong> (zamyka też środkowe kliknięcie); przy jednej zakładce zamykanie jest ukryte. Przełączasz się kliknięciem, <kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd>, z palety poleceń albo klikając skrypt w Eksploratorze. Niezapisane zmiany i historia cofania wracają po ponownym otwarciu skryptu, a <strong>+</strong> obok zakładek dodaje nowy skrypt.</li>
+              <li><strong>Pisanie kodu</strong> — linie wcięć, aktywna linia i parowanie nawiasów (także niedomkniętych lub zbłąkanych), automatyczne domykanie nawiasów i cudzysłowów (zaznaczony tekst zostaje objęty parą), smart Enter i Backspace, Tab = 2 spacje, <kbd>Shift+Tab</kbd> zmniejsza wcięcie.</li>
+              <li><strong>Wstążka kontekstowa Skrypt</strong> — Cofnij, Ponów, Komentarz, Duplikuj, W górę, W dół, Usuń linię, Znajdź, Zamień, Do linii, Polecenia, Formatuj, Składnia, Przykład, Pełny ekran (w trybie pełnoekranowym <strong>Zwiń edytor</strong>) i Testuj.</li>
+              <li><strong>Autouzupełnianie API, szablonów i słów</strong> — podpowiedzi z opisami po <code>game.</code>, <code>task.</code>, <code>Instance.</code>, <code>part:</code> itd., lista usług po <code>game.GetService("</code>, szablony JS i Lua (np. <code>fori</code>, <code>func</code>, <code>listen</code>, <code>player</code>, <code>part</code>) ze wstawianiem kursora <code>$0</code> oraz słowa z aktywnego skryptu. <kbd>Ctrl+Spacja</kbd> otwiera pełną listę, <kbd>Tab</kbd>/<kbd>Enter</kbd> wstawia, <kbd>Esc</kbd> zamyka.</li>
+              <li><strong>Znajdź i zamień, przejście do linii, paleta poleceń</strong> — <kbd>Ctrl+F</kbd> i <kbd>Ctrl+H</kbd> z opcjami <strong>Aa</strong>, <strong>ab</strong> i <strong>.*</strong> (wyrażenia regularne z <code>$1…$9</code>, <code>$&amp;</code> i <code>$$</code> w zamianie), podświetleniem trafień i licznikiem; <kbd>Ctrl+G</kbd> przyjmuje <code>linia:kolumna</code>, a <kbd>Ctrl+P</kbd> otwiera paletę poleceń z wyszukiwaniem rozmytym: polecenia, zapis gry, symbole skryptu i otwarte zakładki (z historią <kbd>Ctrl+↑</kbd>/<kbd>Ctrl+↓</kbd>).</li>
+              <li><strong>Edycja linii i formatowanie</strong> — komentarz <kbd>Ctrl+/</kbd> (<code>//</code> w JS, <code>--</code> w Lua), duplikowanie <kbd>Ctrl+D</kbd>, przenoszenie <kbd>Alt+↑</kbd>/<kbd>Alt+↓</kbd>, usuwanie <kbd>Ctrl+Shift+K</kbd>, formatowanie <kbd>Shift+Alt+F</kbd> osobno dla JS i Lua oraz osobna historia Cofnij/Ponów (do 240 kroków) dla każdego skryptu.</li>
+              <li><strong>Pełny ekran</strong> — <kbd>Ctrl+Shift+E</kbd> (albo przycisk na pasku zakładek lub we wstążce) zajmuje całe okno robocze Studia; <kbd>Esc</kbd> lub ten sam skrót wraca do widoku ze sceną, a wejście w Play automatycznie opuszcza pełny ekran.</li>
+              <li><strong>Składnia, przykłady i zgodność</strong> — <strong>Składnia</strong> sprawdza tylko aktywny skrypt (błąd Lua ma numer linii z Fengari, JavaScript czytelny komunikat), Inspektor → Skrypty sprawdza wszystkie naraz, <strong>Przykład</strong> wstawia kod dopasowany do typu i języka, a <kbd>Ctrl+Enter</kbd> uruchamia Testuj. Stare skrypty globalne działają na zakładkach <code>Globalny.js</code> / <code>Globalny.lua</code> z przełącznikiem języka.</li>
+            </ul>
+            <div class="hero-actions" style="margin-top:20px;margin-bottom:0">
+              <a class="btn btn-primary" href="artykul.html?wpis=nowy-edytor-skryptow">Wpis o 0.14.0 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="skrypty.html">Dokumentacja i przykłady</a>
+            </div>
+          </div>
+          <div class="split-visual reveal" data-delay="1">
+            <div class="code-tabs" id="tabs-studio-editor">
+        <div class="tab-bar" role="tablist" aria-label="Przykład w JavaScript i Lua"><button class="tab-btn" type="button" role="tab" id="tab-studio-editor-js" aria-controls="panel-studio-editor-js" aria-selected="true" data-tab="js">JavaScript</button><button class="tab-btn" type="button" role="tab" id="tab-studio-editor-lua" aria-controls="panel-studio-editor-lua" aria-selected="false" data-tab="lua" tabindex="-1">Lua</button></div>
+        <div class="tab-panel" id="panel-studio-editor-js" role="tabpanel" aria-labelledby="tab-studio-editor-js" data-panel="js"><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Script w edytorze</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">// Script „Platforma” (ServerScriptService)
+const RunService = game.GetService(&quot;RunService&quot;);
+
+const platform = Instance.new(&quot;Part&quot;);
+platform.Name = &quot;Platforma&quot;;
+platform.Size = new Vector3(6, 1, 6);
+platform.Position = new Vector3(0, 4, 0);
+platform.Color = Color3.fromRGB(90, 170, 255);
+platform.Parent = workspace;
+
+let angle = 0;
+RunService.Heartbeat.Connect((dt) =&gt; {
+  angle += dt;
+  platform.Position = new Vector3(Math.sin(angle) * 3, 4, 0);
+});</code></pre></div></div>
+        <div class="tab-panel" id="panel-studio-editor-lua" role="tabpanel" aria-labelledby="tab-studio-editor-lua" data-panel="lua" hidden><div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">lua</span><span class="code-title">Lua</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="lua">-- Script „Platforma” (ServerScriptService)
+local RunService = game:GetService(&quot;RunService&quot;)
+
+local platform = Instance.new(&quot;Part&quot;)
+platform.Name = &quot;Platforma&quot;
+platform.Size = Vector3.new(6, 1, 6)
+platform.Position = Vector3.new(0, 4, 0)
+platform.Color = Color3.fromRGB(90, 170, 255)
+platform.Parent = workspace
+
+local angle = 0
+RunService.Heartbeat:Connect(function(dt)
+  angle = angle + dt
+  platform.Position = Vector3.new(math.sin(angle) * 3, 4, 0)
+end)</code></pre></div></div>
+      </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="play" aria-labelledby="studio-play-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Testowanie</p>
+          <h2 id="studio-play-title">Play/Stop — <span class="grad-text">test w oknie Studia</span></h2>
+          <p class="lead">Zielony <strong>Play</strong> (<kbd>F5</kbd>) uruchamia grę od razu w oknie Studia z nakładką „TRYB TESTOWY”. Ten sam przycisk zmienia się w <strong>Stop</strong>, a test zatrzymasz także klawiszem <kbd>Esc</kbd>.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card feature-card reveal">
+          <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg></span>
+          <h3>Co działa w teście</h3>
+          <p>Fizyka (WASD/strzałki, Spacja — skok, Shift — bieg, mysz — kamera), monety, modele, teren, kolizje oraz skrypty: stare JS/Lua, Script, LocalScript i ModuleScript z Eksploratora.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="1">
+          <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+          <h3>Kontrola przed startem</h3>
+          <p>Studio sprawdza składnię niepustych skryptów. Gdy znajdzie błąd, test się nie zaczyna: otwiera winny skrypt, pokazuje błąd i komunikat.</p>
+          
+        </div>
+          <div class="card feature-card reveal" data-delay="2">
+          <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+          <h3>Player zamiast testu</h3>
+          <p>Przycisk <strong>Player</strong> zapisuje grę i otwiera FLARUNO Player z uruchomioną grą (<code>flaruno-player.exe --play &lt;id&gt;</code>). W teście w Eksploratorze → Players pojawia się LocalPlayer, a logi trafiają do Konsoli.</p>
+          
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="zapis" aria-labelledby="studio-zapis-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Zapis i publikacja</p>
+          <h2 id="studio-zapis-title">Od bloku do <span class="grad-text">gry w Playerze</span></h2>
+          <p class="lead"><strong>Zapisz</strong> (<kbd>Ctrl+S</kbd>) zapisuje grę lokalnie w <code>Dokumenty\FLARUNO\games\&lt;id&gt;\game.json</code> — razem z modelami, terenem, skryptami z Eksploratora (<code>scriptItems</code>) i starymi polami <code>scripts</code>.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Zbuduj świat</h3><p>Bloki, monety, modele 3D i teren z Terrain Editora. Ustaw punkt startowy i cel w Inspektorze → Gra.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Dodaj skrypty</h3><p>W Eksploratorze dodaj Script, LocalScript lub ModuleScript w JavaScript albo Lua. Sprawdź składnię i przetestuj przyciskiem <strong>Testuj</strong>.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Zagraj w Studiu</h3><p><strong>Play</strong> (<kbd>F5</kbd>) uruchamia świat w oknie edytora. Błędy skryptów zobaczysz w Konsoli, a wyniki na nakładce.</p></div></div>
+          <div class="step"><span class="step-num">4</span><div><h3>Zapisz albo opublikuj</h3><p><strong>Zapisz</strong> tworzy plik <code>game.json</code>. <strong>Opublikuj</strong> zapisuje grę i wysyła pełny świat jako wiadomość retained MQTT na temat <code>flaruno/v1/catalog/&lt;id&gt;</code> (QoS 0, limit ok. 220 KB). Ponowna publikacja tego samego ID nadpisuje wpis.</p></div></div>
+          <div class="step"><span class="step-num">5</span><div><h3>Zagraj w Playerze</h3><p>Przycisk <strong>Player</strong> otwiera grę od razu w Playerze. Opublikowana gra pojawia się też w katalogu Playera z plakietką „z chmury”. Katalog jest publiczny — nie umieszczaj w grach prywatnych danych.</p></div></div>
+        </div>
+        <div class="callout blue" style="margin-top:20px">
+          <span class="callout-ico" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>
+          <div><p><strong>Zgodność:</strong> stare gry i zapisy bez modeli, terenu oraz skryptów z Eksploratora działają bez zmian — nowe pola mają wartości domyślne. Plik <code>game.json</code> możesz skopiować znajomemu albo wczytać na innym komputerze.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skroty" aria-labelledby="studio-skroty-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Skróty</p>
+          <h2 id="studio-skroty-title">Skróty klawiszowe <span class="grad-text">Studia</span></h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Akcja</th><th>Skrót</th><th>Uwagi</th></tr></thead>
+            <tbody>
+              <tr><td>Zaznacz</td><td><kbd>Q</kbd></td><td>Powrót do trybu zaznaczania</td></tr>
+              <tr><td>Przesuń</td><td><kbd>W</kbd></td><td>Gizmo osi X/Y/Z i środkowa kula</td></tr>
+              <tr><td>Obróć</td><td><kbd>E</kbd></td><td>Trzy pierścienie, obrót co 1°</td></tr>
+              <tr><td>Skaluj</td><td><kbd>R</kbd></td><td>Zakres 0,1–8</td></tr>
+              <tr><td>Buduj</td><td><kbd>B</kbd></td><td>Bloki z wybranym kolorem</td></tr>
+              <tr><td>Moneta</td><td><kbd>C</kbd></td><td>Dodaje monetę do świata</td></tr>
+              <tr><td>Model</td><td><kbd>M</kbd></td><td>Bryła o kształcie z Toolboxu</td></tr>
+              <tr><td>Teren</td><td><kbd>T</kbd></td><td>Terrain Editor</td></tr>
+              <tr><td>Usuń</td><td><kbd>X</kbd> lub <kbd>Del</kbd></td><td>Narzędzie usuwania albo usunięcie zaznaczenia</td></tr>
+              <tr><td>Cofnij</td><td><kbd>Ctrl+Z</kbd></td><td>Przekształcenia, dodawanie, usuwanie, właściwości, pociągnięcie terenu</td></tr>
+              <tr><td>Duplikuj</td><td><kbd>Ctrl+D</kbd></td><td>Kopiuje zaznaczony obiekt</td></tr>
+              <tr><td>Zmień nazwę</td><td><kbd>F2</kbd></td><td>Nazwa zaznaczonego obiektu lub skryptu</td></tr>
+              <tr><td>Zapisz</td><td><kbd>Ctrl+S</kbd></td><td>Zapis do <code>game.json</code></td></tr>
+              <tr><td>Play / Stop</td><td><kbd>F5</kbd> / <kbd>Esc</kbd></td><td>Test w oknie Studia</td></tr>
+              <tr><td>Testuj skrypt</td><td><kbd>Ctrl+Enter</kbd></td><td>W edytorze skryptów</td></tr>
+              <tr><td>Autouzupełnianie API</td><td><kbd>Ctrl+Spacja</kbd></td><td>Pełna lista podpowiedzi dla bieżącego miejsca</td></tr>
+              <tr><td>Komentarz</td><td><kbd>Ctrl+/</kbd></td><td>Zaznaczone linie: <code>//</code> w JS, <code>--</code> w Lua</td></tr>
+              <tr><td>Wcięcie / cofnięcie wcięcia</td><td><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>W edytorze skryptów</td></tr>
+              <tr><td>Znajdź / zamień</td><td><kbd>Ctrl+F</kbd> / <kbd>Ctrl+H</kbd></td><td>Opcje Aa, ab i <code>.*</code> (wyrażenia regularne) w edytorze</td></tr>
+              <tr><td>Przejdź do linii</td><td><kbd>Ctrl+G</kbd></td><td>Numer linii albo <code>linia:kolumna</code></td></tr>
+              <tr><td>Paleta poleceń</td><td><kbd>Ctrl+P</kbd></td><td>Polecenia, zapis gry, symbole skryptu i otwarte zakładki</td></tr>
+              <tr><td>Następna / poprzednia zakładka</td><td><kbd>Ctrl+Tab</kbd> / <kbd>Ctrl+Shift+Tab</kbd></td><td>Otwarte skrypty w edytorze</td></tr>
+              <tr><td>Edycja linii w edytorze</td><td><kbd>Alt+↑</kbd>/<kbd>Alt+↓</kbd>, <kbd>Ctrl+D</kbd>, <kbd>Ctrl+Shift+K</kbd></td><td>Przenieś, duplikuj, usuń linię (gdy fokus jest w edytorze)</td></tr>
+              <tr><td>Formatuj kod</td><td><kbd>Shift+Alt+F</kbd></td><td>Wcięcia JavaScript i Lua</td></tr>
+              <tr><td>Pełny ekran edytora</td><td><kbd>Ctrl+Shift+E</kbd></td><td><kbd>Esc</kbd> lub ten sam skrót wraca do widoku ze sceną</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="studio-faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="studio-faq-title">Pytania o <span class="grad-text">Studio</span></h2>
+        </div>
+        <div class="faq"><details><summary>Czy Studio wymaga konta?</summary><div class="faq-body"><p>Nie. Studio otwiera edytor od razu i zapisuje gry lokalnie. Konto FLARUNO przydaje się przy publikowaniu — wpis w katalogu otrzymuje wtedy profil autora z chmury, a Player i Studio korzystają z tych samych danych.</p></div></details>
+        <details><summary>Jak połączyć Claude z FLARUNO?</summary><div class="faq-body"><p>Uruchom Studio i napisz w Claude „połącz się z FLARUNO”. Studio ma wbudowany serwer MCP (HTTP na <code>127.0.0.1</code> z tokenem) i samo dopisuje serwer <code>flaruno</code> do Claude Desktop oraz Claude Code. Status widać w pasku stanu (<strong>MCP: gotowe</strong>), a okno <strong>Pomoc → Połącz z Claude (MCP)…</strong> pokazuje adres, token i przycisk <strong>Połącz ponownie</strong>. Szczegóły są w <a href="#mcp">sekcji MCP</a>.</p></div></details>
+        <details><summary>Czy MCP wymaga dodatkowego pliku?</summary><div class="faq-body"><p>Nie. Serwer MCP jest wbudowany w Studio i działa od razu. W wydaniu jest też opcjonalny <code>flaruno-mcp.exe</code> — ten sam serwer bez okna Studia, w trybie stdio (domyślnie) albo HTTP (<code>--http</code>), np. do pracy z konsoli lub własnym klientem MCP. <code>flaruno-studio.exe --mcp [--dir &lt;katalog&gt;]</code> uruchamia tryb stdio samego Studia.</p></div></details>
+        <details><summary>Czy mogę używać jasnego motywu?</summary><div class="faq-body"><p>Tak. Przełącznik w pasku menu albo menu <strong>Widok → Motyw jasny</strong> / <strong>Motyw czarny</strong> zmienia cały interfejs i scenę 3D. Wybór jest zapamiętywany i wczytuje się przed pierwszym rysowaniem okna.</p></div></details>
+        <details><summary>Czy mogę tworzyć skrypty w JavaScript i Lua?</summary><div class="faq-body"><p>Tak. Script, LocalScript i ModuleScript mają język wybierany w Inspektorze (JavaScript albo Lua). Oba języki mają to samo API w stylu Robloxa oraz stare API <code>game.say</code>, <code>spawnCoin</code>, <code>onUpdate</code>. Szczegóły i przykłady są na stronie <a href="skrypty.html">Skrypty i API</a>.</p></div></details>
+        <details><summary>Co nowego w edytorze skryptów?</summary><div class="faq-body"><p>Edytor w dolnym panelu ma zakładki otwartych skryptów (<kbd>Ctrl+Tab</kbd>), wstążkę kontekstową Skrypt, paletę poleceń (<kbd>Ctrl+P</kbd>), wyszukiwanie i zamianę z wyrażeniami regularnymi (<kbd>Ctrl+F</kbd> / <kbd>Ctrl+H</kbd>), przejście do linii (<kbd>Ctrl+G</kbd>), formatowanie (<kbd>Shift+Alt+F</kbd>), snippety i pełny ekran (<kbd>Ctrl+Shift+E</kbd>). Szczegóły opisuje <a href="#edytor">sekcja o edytorze skryptów</a> i <a href="artykul.html?wpis=nowy-edytor-skryptow">wpis o 0.14.0</a>.</p></div></details>
+        <details><summary>Co się dzieje, gdy skrypt ma błąd?</summary><div class="faq-body"><p>Przed testem Play Studio sprawdza składnię niepustych skryptów i przy błędzie nie startuje, pokazując winny skrypt. W trakcie gry błąd nie zatrzymuje świata — trafia do Konsoli w Studiu albo na czat w Playerze, z nazwą skryptu, typem i językiem.</p></div></details>
+        <details><summary>Jak przenieść grę na inny komputer?</summary><div class="faq-body"><p>Zapisz grę w Studiu i skopiuj plik <code>Dokumenty\FLARUNO\games\&lt;id&gt;\game.json</code>, albo opublikuj grę przyciskiem <strong>Opublikuj</strong> — pojawi się w katalogu Playera na każdym komputerze.</p></div></details></div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="wrap">
+        <div class="card cta-band reveal">
+          <div>
+            <h2>Zbuduj pierwszą grę w <span class="grad-text">FLARUNO Studio</span></h2>
+            <p>Pobierz Studia i Playera, a potem zajrzyj do dokumentacji skryptów i przeglądarki API, żeby ożywić swój świat.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.15.0</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Kod na GitHubie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.15.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLARUNO — Player i Studio: twórz i graj w światy 3D</title>
+  <meta name="description" content="FLARUNO to dwie aplikacje desktopowe: Player z katalogiem gier i multiplayerem oraz Studio — edytor 3D z terenem, modelami, skryptami w JavaScript i Lua w stylu Robloxa oraz serwerem MCP dla Claude i ChatGPT. Aktualności, changelog, dokumentacja API i pliki do pobrania.">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FLARUNO">
+  <meta property="og:title" content="FLARUNO — Player i Studio: twórz i graj w światy 3D">
+  <meta property="og:description" content="Player w stylu sklepu z grami i Studio w stylu edytora 3D z nowym edytorem skryptów i serwerem MCP dla Claude i ChatGPT. Skrypty w JS i Lua w stylu Robloxa, multiplayer bez serwera, aktualizacje z SHA-256.">
+  <meta property="og:url" content="https://hyperzmylka.github.io/flaruno/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg?v=648ddb26ec" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css?v=04849a1017">
+  <script src="assets/data.js?v=e8893ebe3e" defer></script>
+  <script src="assets/site.js?v=d34b68711c" defer></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fl-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="fl-grad-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 40 44"><path d="M20 1.5 36.5 10v18.4L20 42.5 3.5 28.4V10z" fill="url(#fl-grad)"/><path d="M20 6.9 31.8 13v13.9L20 36.4 8.2 26.9V13z" fill="#0d0c1e"/><path d="M15 14h11.2v3.8h-7.3v3.2h6V24.6h-6V32H15z" fill="url(#fl-grad)"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9.6 20 11.5l-6.1 1.9L12 19.5l-1.9-6.1L4 11.5l6.1-1.9z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3.5 6.5 11h3L5.5 16.5h13L14.5 11h3z"/><path d="M12 16.5v4"/></symbol>
+    <symbol id="i-swirl" viewBox="0 0 24 24"><path d="M12 12a2.2 2.2 0 1 0 2.2-2.2c-2.4 0-4.4 2-4.4 4.4s2.2 4.8 4.8 4.8 5.4-2.2 5.4-5.4-2.8-6.6-6.6-6.6-8 3.2-8 8.4"/></symbol>
+    <symbol id="i-dunes" viewBox="0 0 24 24"><path d="M3 18.5 9.5 8l4 6 2.5-3.5L21 18.5z"/><circle cx="17.5" cy="6" r="1.8"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18"/><path d="M9 11h6M9 14h6M9 17h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19.5 6v5.5c0 4.2-2.8 7.3-7.5 9-4.7-1.7-7.5-4.8-7.5-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10.5h-17z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-.8 5.5-.4 8 1.2 2.5-1.6 5.2-2 8-1.2v13c-2.8-.8-5.5-.4-8 1.2-2.5-1.6-5.2-2-8-1.2z"/><path d="M12 6.7v13"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 17.5h6"/><path d="M10 20.5h4"/><path d="M8.2 14.2a6 6 0 1 1 7.6 0c-.5.5-.8 1.1-.8 1.8H9c0-.7-.3-1.3-.8-1.8z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 4 5.2 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.2-4-8.5s1.4-6.1 4-8.5z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9.5 3.5V7M14.5 3.5V7M9.5 17v3.5M14.5 17v3.5M3.5 9.5H7M3.5 14.5H7M17 9.5h3.5M17 14.5h3.5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a3.8 3.8 0 0 0 .6-7.5A5.8 5.8 0 0 0 6.9 9.6 4.5 4.5 0 0 0 7 18.5z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4.5 4.5h12l3 3v12h-15z"/><path d="M8 4.5v5h7v-5"/><rect x="8" y="13" width="8" height="6.5"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 3.5 8 4v9l-8 4-8-4v-9z"/><path d="m4.5 7.8 7.5 3.8 7.5-3.8"/><path d="M12 11.6V20"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5h4l10-10-4-4-10 10z"/><path d="m13 7 4 4"/></symbol>
+    <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M7 7V5.5h6V7"/><path d="M8.5 11h7M8.5 14.5h4.5"/></symbol>
+    <symbol id="i-ribbon" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17"/><path d="M7 7.2h2M10.5 7.2h2M14 7.2h2"/><path d="M7 13.5h4M13 13.5h4M7 16.2h3"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="6.5" cy="10" r=".7" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r=".7" fill="currentColor" stroke="none"/><circle cx="13.5" cy="10" r=".7" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r=".7" fill="currentColor" stroke="none"/><path d="M6.5 14h11"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></symbol>
+    <symbol id="i-carousel" viewBox="0 0 24 24"><rect x="7.5" y="6" width="9" height="12" rx="1.5"/><path d="M4.5 9v6M19.5 9v6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-.9-.6-1.6-.6-2.3 0-.8.7-1.5 1.7-1.5h1.6a3.5 3.5 0 0 0 3.5-3.5c0-4.3-3.6-8-8-8z"/><circle cx="8" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="11" cy="7.2" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="8.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4.3 4.3 0 0 0 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3.5 12h4l2.5-6.5 4 13 2.5-6.5h4"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4.5 19.5 15 9"/><path d="m14 4 .9 2.1L17 7l-2.1.9L14 10l-.9-2.1L11 7l2.1-.9z"/><path d="m19 12 .7 1.6 1.6.7-1.6.7L19 16.6l-.7-1.6-1.6-.7 1.6-.7z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3.5 8 4.2v8.6l-8 4.2-8-4.2V7.7z"/><path d="m4.2 7.9 7.8 4.1 7.8-4.1"/><path d="M12 12v8.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 4h5"/><path d="M10.5 4v5.5L5.5 18a1.5 1.5 0 0 0 1.3 2.2h10.4a1.5 1.5 0 0 0 1.3-2.2l-5-8.5V4"/><path d="M8 14.5h8"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M8.5 20h7M12 16v4"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="9.5" rx="4.5"/><path d="M8 10.5v3.5M6.2 12.2h3.6"/><circle cx="15.5" cy="11" r=".8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.2" r=".8" fill="currentColor" stroke="none"/></symbol>
+  </defs></svg>
+
+  <div class="newsbar" data-newsbar>
+    <div class="newsbar-in"><span class="dot-pulse" aria-hidden="true"></span><strong>Nowość</strong><span>FLARUNO 0.15.0 — Nowy wygląd Playera i strony: monochromatycznie, ikony SVG zamiast emoji</span><a class="newsbar-link" href="artykul.html?wpis=nowy-wyglad-playera-i-strony">Czytaj wpis <span aria-hidden="true">→</span></a></div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+        <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="index.html" aria-current="page">Start</a>
+        <a href="aktualnosci.html">Aktualności</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="player.html">Player</a>
+        <a href="studio.html">Studio</a>
+        <a href="skrypty.html">Skrypty</a>
+        <a href="pobierz.html">Pobierz</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="pobierz.html" aria-label="Pobierz FLARUNO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span class="long">Pobierz</span></a>
+        <a class="header-gh" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer" aria-label="FLARUNO na GitHubie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      </div>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <span class="badge badge-green"><span class="dot"></span> Najnowsze wydanie: <span data-fill="latestVersion">v0.15.0</span></span>
+              <span class="badge badge-accent">Player + Studio + MCP</span>
+              <span class="badge">Rust + Tauri 2</span>
+            </div>
+            <h1>Twórz i graj w światy 3D — <span class="grad-text">w dwóch aplikacjach desktopowych.</span></h1>
+            <p class="lead">FLARUNO łączy <strong>Player</strong> w stylu sklepu z grami z <strong>Studiem</strong> w stylu profesjonalnego edytora 3D — teraz w <strong>monochromatycznym, neutralnym wyglądzie</strong> z ikonami SVG zamiast emoji (kolory tylko w logo, awatarach i statusach), z nowym edytorem skryptów i <strong>serwerem MCP</strong>, dzięki któremu Claude tworzy gry za Ciebie. Buduj z bloków i modeli, rzeźbij teren, pisz skrypty w JavaScript i Lua w stylu Robloxa, testuj grę jednym klawiszem i zagraj ze znajomymi — bez hostowania serwera.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.15.0</span></a>
+              <a class="btn btn-ghost btn-lg" href="artykul.html?wpis=nowy-wyglad-playera-i-strony">Nowy wygląd Playera</a>
+              <a class="btn btn-soft btn-lg" href="skrypty.html">Skrypty i API</a>
+            </div>
+            <div class="hero-note">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 9-9"/></svg> Darmowe (licencja MIT)</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 9-9"/></svg> Windows 10/11 · WebView2</span>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 9-9"/></svg> Aktualizacje z SHA-256</span>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="app-window stage-studio">
+              <div class="window-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="window-title">FLARUNO Studio — Skarbowa Wyspa</span><span class="window-chip" style="margin-left:auto">MCP: gotowe</span><span class="window-chip green" style="margin-left:0">Play F5</span></div>
+              <div class="sw-tools">
+                <span class="tool active">Zaznacz <kbd>Q</kbd></span><span class="tool">Przesuń <kbd>W</kbd></span><span class="tool">Obróć <kbd>E</kbd></span><span class="tool">Skaluj <kbd>R</kbd></span><span class="tool">Buduj <kbd>B</kbd></span><em></em><span class="tool">Play <kbd>F5</kbd></span>
+              </div>
+              <div class="sw-body">
+                <div class="sw-explorer">
+                  <div class="sw-label">Eksplorator</div>
+                  <div class="sw-tree"><span class="dot c-v"></span> Workspace</div>
+                  <div class="sw-tree sel"><span class="dot c-y"></span> Skarbowa Wyspa</div>
+                  <div class="sw-tree indent"><span class="dot c-b"></span> Platforma</div>
+                  <div class="sw-tree indent"><span class="dot c-y"></span> Moneta_1</div>
+                  <div class="sw-tree"><span class="dot c-g"></span> Players</div>
+                  <div class="sw-tree"><span class="dot c-p"></span> ReplicatedStorage</div>
+                  <div class="sw-tree indent"><span class="dot c-g"></span> Nagroda</div>
+                  <div class="sw-tree"><span class="dot c-v"></span> ServerScriptService</div>
+                  <div class="sw-tree indent"><span class="dot c-b"></span> Platforma</div>
+                  <div class="sw-tree"><span class="dot c-p"></span> StarterGui</div>
+                </div>
+                <div class="sw-view">
+                  <div class="sw-grid"></div><div class="sw-sun"></div>
+                  <div class="sw-status">Tryb edycji · 3D</div>
+                  <div class="iso-cube" style="--s:62px;position:absolute;left:20%;bottom:24%"><i></i></div>
+                  <div class="iso-cube" style="--s:38px;position:absolute;left:56%;bottom:44%"><i></i></div>
+                  <div class="iso-cube" style="--s:26px;position:absolute;left:72%;bottom:26%"><i></i></div>
+                  <span class="coin-orb" style="left:42%;bottom:54%"></span>
+                  <span class="coin-orb" style="left:66%;bottom:64%"></span>
+                  <div class="sw-axis"><b></b></div>
+                </div>
+                <div class="sw-inspector">
+                  <div class="sw-label">Inspektor</div>
+                  <div class="sw-prop"><i>Nazwa</i><b>Platforma</b></div>
+                  <div class="sw-prop"><i>Pozycja</i><b>0, 4, 0</b></div>
+                  <div class="sw-prop"><i>Rozmiar</i><b>6 × 1 × 6</b></div>
+                  <div class="sw-prop"><i>Kolor</i><b>#a1a1aa</b></div>
+                  <div class="sw-prop"><i>Skrypt</i><b>JavaScript</b></div>
+                </div>
+              </div>
+              <div class="sw-console"><code><em>12:04:31</em> Skrypt „Platforma” uruchomiony</code><code><em>12:04:32</em> Dołączył: LocalPlayer</code></div>
+            </div>
+
+            <div class="app-window stage-player">
+              <div class="window-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="window-title">FLARUNO Player</span><span class="window-chip">v0.15.0</span></div>
+              <div class="pw-body">
+                <aside class="pw-side"><svg class="pw-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg><div class="pw-nav-dot active"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg></div><div class="pw-nav-dot"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></div><div class="pw-nav-dot"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></div><div class="pw-avatar">K</div></aside>
+                <div class="pw-main">
+                  <div class="pw-search"><i></i><span>Szukaj gier…</span><kbd>Ctrl K</kbd></div>
+                  <div class="pw-hero"><div class="pw-hero-kicker">Polecane · z chmury</div><strong>Skarbowa Wyspa</strong><div class="pw-hero-sub">Zbierz monety i zwiedzaj wyspę</div><span class="pw-play"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg> Graj teraz</span></div>
+                  <div class="pw-cards">
+                    <div class="pw-card c1"><span><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg></span><b>Leśna Polana</b><i>Natura · 12 monet</i></div>
+                    <div class="pw-card c2"><span><svg class="ico" aria-hidden="true"><use href="#i-swirl"/></svg></span><b>Neonowy Labirynt</b><i>Neon · 20 monet</i></div>
+                    <div class="pw-card c3"><span><svg class="ico" aria-hidden="true"><use href="#i-dunes"/></svg></span><b>Pustynna Twierdza</b><i>Skarb · 16 monet</i></div>
+                  </div>
+                  <div class="pw-hud"><b><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg> 7 / 12</b><div class="pw-progress"><i></i></div><span class="pw-online">3 online</span></div>
+                </div>
+              </div>
+            </div>
+
+            <span class="float-chip chip-1"><i></i> Skrypty w stylu Robloxa</span>
+            <span class="float-chip green chip-2"><i></i> Multiplayer bez serwera</span>
+            <span class="float-chip gold chip-3"><i></i> MCP: Claude tworzy gry</span>
+            <span class="float-chip chip-4"><i></i> Nowy wygląd i ikony SVG</span>
+            <span class="hero-deco-cube deco-1 iso-cube"><i></i></span>
+            <span class="hero-deco-cube deco-2 iso-cube"><i></i></span>
+          </div>
+        </div>
+
+        <div class="stats-strip reveal">
+          <div class="stat"><div class="stat-value grad-text" data-fill="releaseCount">13</div><div class="stat-label">publicznych wydań na GitHubie — od Blockverse 0.2.0 do FLARUNO 0.15.0</div></div>
+          <div class="stat"><div class="stat-value grad-text" data-fill="latestVersion">v0.15.0</div><div class="stat-label">najnowsze wydanie (<span data-fill="latestDate">31 grudnia 2026</span>) z monochromatycznym wyglądem Playera i strony, ikonami SVG zamiast emoji i kolorami tylko w logo, awatarach i statusach</div></div>
+          <div class="stat"><div class="stat-value">15</div><div class="stat-label">narzędzi MCP w Studiu i w flaruno-mcp.exe — bloki, monety, modele 3D, teren i skrypty</div></div>
+          <div class="stat"><div class="stat-value">2</div><div class="stat-label">aplikacje .exe — Player i Studio, wspólny rdzeń i format zapisu gier</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Dwie aplikacje</p>
+          <h2>Jedno uniwersum, <span class="grad-text">dwa narzędzia</span></h2>
+          <p class="lead">Każda aplikacja to osobne okno <code>.exe</code> zbudowane w Rust i Tauri 2. Dzielą kod rdzenia i dane w <code>Dokumenty\FLARUNO</code>, więc gry tworzone w Studiu od razu działają w Playerze. Do Studia dołączył <strong>serwer MCP</strong> (i opcjonalny <code>flaruno-mcp.exe</code>), więc gry możesz tworzyć także z Claude i ChatGPT.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card app-card reveal">
+            <div class="app-card-head">
+              <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+              <div><h3>FLARUNO Player</h3><div class="sub">flaruno-player.exe · granie i katalog</div></div>
+            </div>
+            <p>Katalog gier lokalnych i opublikowanych w chmurze w stylu sklepu z grami — z karuzelą polecanych światów, filtrami i wyszukiwarką. Konto z dwoma nickami, wygląd postaci z palety nicku po małpie, HUD z monetami i czatem, znajomi w stylu Robloxa (panel z zakładkami i dołączanie do gier) oraz automatyczny multiplayer.</p>
+            <ul class="check-list">
+              <li><strong>Katalog gier</strong> — gry lokalne i z chmury, filtry, wyszukiwarka Ctrl+K oraz <code>/</code></li>
+              <li><strong>Światy 3D</strong> — bloki, monety, modele, teren i skrypty z Eksploratora</li>
+              <li><strong>Multiplayer i znajomi</strong> — panel znajomych, zaproszenia, status online, dołączanie do gier i wspólny czat bez hostowania serwera</li>
+              <li><strong>Konta</strong> — dwa nicki, hasło liczone lokalnie, opcjonalny e-mail</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="player.html">Poznaj Playera <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="pobierz.html">Pobierz .exe</a>
+            </div>
+          </div>
+          <div class="card app-card reveal" data-delay="1">
+            <div class="app-card-head">
+              <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></span>
+              <div><h3>FLARUNO Studio</h3><div class="sub">flaruno-studio.exe · edytor 3D + MCP</div></div>
+            </div>
+            <p>Edytor 3D w stylu Roblox Studio z nowym, płaskim interfejsem i motywem czarnym lub jasnym: wstążka narzędzi, własne gizmo Move/Rotate/Scale, Terrain Editor, Eksplorator usług, edytor skryptów JavaScript oraz Lua z zakładkami, wstążką Skrypt i paletą poleceń oraz <strong>wbudowany serwer MCP</strong>, dzięki któremu Claude tworzy i poprawia gry.</p>
+            <ul class="check-list">
+              <li><strong>Budowa</strong> — bloki, monety i 7 kształtów modeli 3D, w tym z kolizją</li>
+              <li><strong>Teren</strong> — heightmapa 25×25 z pędzlami Podnieś, Obniż, Wygładź, Maluj</li>
+              <li><strong>Skrypty</strong> — Eksplorator usług oraz edytor z zakładkami, wstążką Skrypt, autouzupełnianiem, find/replace z regex, paletą poleceń, formatowaniem i pełnym ekranem</li>
+              <li><strong>MCP i Claude</strong> — 15 narzędzi, automatyczne łączenie z Claude Desktop i Claude Code, zmiany wczytywane na żywo</li>
+              <li><strong>Nowy wygląd</strong> — płaski interfejs, motyw czarny lub jasny, scena 3D w tej samej kolorystyce</li>
+              <li><strong>Play/Stop, zapis, publikacja</strong> — test w oknie Studia i gra od razu w Playerze</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="studio.html">Poznaj Studio <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="studio.html#edytor">Nowy edytor skryptów</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm" id="najnowsze" aria-labelledby="home-release-title">
+          <div class="wrap">
+            <div class="section-head-row reveal">
+              <div class="section-head">
+                <p class="eyebrow">Wydanie</p>
+                <h2 id="home-release-title">Najnowsze na <span class="grad-text">GitHub Releases</span></h2>
+                <p class="lead">Każde wydanie to pliki <code>.exe</code>, sumy SHA-256 i opis zmian. Poniżej najnowsze — pozostałe znajdziesz w changelogu.</p>
+              </div>
+              <a class="section-link" href="changelog.html">Wszystkie wydania <span aria-hidden="true">→</span></a>
+            </div>
+            <div id="home-release">
+              <div class="card card-pad"><p class="muted" style="margin:0">Wczytywanie najnowszego wydania… <a href="pobierz.html">Przejdź do pobierania</a> albo zobacz <a href="changelog.html">changelog</a>.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="home-features-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Co nowego w 0.15.0</p>
+          <h2 id="home-features-title">Nowy wygląd: <span class="grad-text">monochromatycznie, ikony SVG zamiast emoji</span></h2>
+          <p class="lead">FLARUNO 0.15.0 odmienia wygląd Playera i strony WWW. Zamiast gradientów, poświat i emoji jest neutralny, ciemny interfejs z cienkimi liniami i ikonami SVG, a kolory zostały tylko w logo, awatarach graczy i wyciszonych kropkach statusu. Funkcje, treści i format gier się nie zmieniły — wszystko z 0.14.0 i starszych wydań nadal działa.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card feature-card reveal">
+            <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg></span>
+            <h3>Monochromatyczny Player</h3>
+            <p>Neutralne ciemne tła, cienkie linie i płaskie powierzchnie zamiast gradientów, poświat i szkła. Główne przyciski są białe z ciemnym tekstem, a aktywna nawigacja i chipy — w szarości.</p>
+            <a class="feature-link" href="player.html#katalog">Katalog gier <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="1">
+            <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-carousel"/></svg></span>
+            <h3>Okładki z ikonami SVG</h3>
+            <p>Drzewo, chmura, moneta, wydmy, śnieżynka, rakieta i różdżka zamiast gradientów i emoji. Ikony trafiły na karuzelę, karty katalogu, Szybki start, szczegóły gry, Znajomych online i okno dołączania.</p>
+            <a class="feature-link" href="player.html">FLARUNO Player <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="2">
+            <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
+            <h3>Ikony zamiast emoji</h3>
+            <p>Puste stany, licznik monet, ekran pauzy, baner szczegółów, przycisk dołączania i powiadomienia bez emoji — jeden spójny zestaw ikon SVG w Playerze i na stronie.</p>
+            <a class="feature-link" href="artykul.html?wpis=nowy-wyglad-playera-i-strony">Wpis o 0.15.0 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="3">
+            <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-contrast"/></svg></span>
+            <h3>Kolory tylko tam, gdzie trzeba</h3>
+            <p>Logo, awatary graczy w strojach z nicku po małpce (bez tęczowej obwódki i poświaty) oraz wyciszone kropki statusu: zielona — online, złota — gra teraz, czerwona — błąd. Reszta w czerni, bieli i szarości.</p>
+            <a class="feature-link" href="player.html#wyglad">Wygląd postaci <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="1">
+            <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <h3>Strona WWW w tym samym stylu</h3>
+            <p>Monochromatyczne wszystkie podstrony: strona główna, aktualności, changelog, pobieranie, opisy Playera i Studia, dokumentacja skryptów, o projekcie i 404. Ikony SVG zastąpiły emoji także w nawigacji, kartach funkcji i wpisach.</p>
+            <a class="feature-link" href="artykul.html?wpis=nowy-wyglad-playera-i-strony">Nowy wygląd strony <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="card feature-card reveal" data-delay="2">
+            <span class="ico-tile" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>Bez zmian w funkcjach i treściach</h3>
+            <p>Katalog, wyszukiwarka, konto, znajomi, gra, pauza, multiplayer, skrypty, aktualizacje i format <code>game.json</code> działają jak w 0.14.0. Studio 0.15.0 to wydanie zgodnościowe z nowym numerem wersji.</p>
+            <a class="feature-link" href="pobierz.html">Pobierz v0.15.0 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+        <section class="section" aria-labelledby="home-news-title">
+          <div class="wrap">
+            <div class="section-head-row reveal">
+              <div class="section-head">
+                <p class="eyebrow">Aktualności</p>
+                <h2 id="home-news-title">Wiadomości i <span class="grad-text">poradniki</span></h2>
+                <p class="lead">Wydania, poradniki i ogłoszenia — wszystko po polsku, w jednym miejscu.</p>
+              </div>
+              <a class="section-link" href="aktualnosci.html">Wszystkie wpisy <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="home-news-grid" id="home-news">
+              <article class="card card-pad"><h3 style="margin-bottom:8px"><a href="artykul.html?wpis=nowy-wyglad-playera-i-strony">Nowy wygląd Playera i strony: monochromatycznie, ikony SVG zamiast emoji</a></h3><p class="muted" style="font-size:13.5px;margin:0">Monochromatyczny Player i strona WWW, ikony SVG zamiast emoji i kolory tylko w logo, awatarach i statusach — w wydaniu 0.15.0.</p></article>
+              <article class="card card-pad"><h3 style="margin-bottom:8px"><a href="artykul.html?wpis=nowy-edytor-skryptow">Nowy edytor skryptów w Studiu: zakładki, wstążka Skrypt i paleta poleceń</a></h3><p class="muted" style="font-size:13.5px;margin:0">Zakładki, wstążka Skrypt, find/replace z regex, paleta poleceń, formatowanie i pełny ekran w wydaniu 0.14.0.</p></article>
+              <article class="card card-pad"><h3 style="margin-bottom:8px"><a href="artykul.html?wpis=nowy-wyglad-studia-i-mcp">Nowy wygląd Studia i MCP: Claude tworzy gry w FLARUNO</a></h3><p class="muted" style="font-size:13.5px;margin:0">Nowy płaski interfejs z motywem czarnym i jasnym oraz serwer MCP w wydaniu 0.13.0.</p></article>
+              <article class="card card-pad"><h3 style="margin-bottom:8px"><a href="artykul.html?wpis=znajomi-jak-w-robloxie">Znajomi jak w Robloxie: panel, dołączanie do gier i ostatnio spotkani gracze</a></h3><p class="muted" style="font-size:13.5px;margin:0">Wysuwany panel znajomych, okno zmiany gry i nowy widok Znajomych w wydaniu 0.12.0.</p></article>
+            </div>
+          </div>
+        </section>
+    
+        <section class="section" aria-labelledby="home-scripts-title">
+          <div class="wrap">
+            <div class="split">
+              <div class="split-copy reveal">
+                <p class="eyebrow">Skrypty</p>
+                <h2 id="home-scripts-title">Skrypty w stylu Robloxa — <span class="grad-text">JavaScript i Lua</span></h2>
+                <p class="lead">Od 0.10.0 w Studiu i Playerze działają usługi, instancje, zdarzenia, <code>Vector3</code>, <code>Color3</code>, <code>task.*</code> i <code>require</code>. Stare API <code>game.say</code>, <code>spawnCoin</code> i <code>onUpdate</code> nadal działa — możesz łączyć obie rodziny w jednym skrypcie.</p>
+                <ul class="check-list">
+                  <li><strong>Script, LocalScript, ModuleScript</strong> — dodawane w Eksploratorze Studia, uruchamiane także w Playerze</li>
+                  <li><strong>Świat reaguje na żywo</strong> — <code>Instance.new("Part")</code> z <code>Parent = workspace</code> jest renderowany i ma kolizje</li>
+                  <li><strong>Dwa języki, jedno API</strong> — JavaScript w WebView oraz Lua 5.3 przez Fengari</li>
+                </ul>
+                <div class="hero-actions" style="margin-top:22px;margin-bottom:0">
+                  <a class="btn btn-primary" href="skrypty.html">Dokumentacja i API <span aria-hidden="true">→</span></a>
+                  <a class="btn btn-ghost" href="artykul.html?wpis=przewodnik-skrypty-roblox">Przewodnik po skryptach</a>
+                </div>
+              </div>
+              <div class="split-visual reveal" data-delay="1">
+                <div class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">js</span><span class="code-title">Script „Platforma” (ServerScriptService)</span><button class="code-copy" type="button" data-copy-code>Kopiuj</button></div><pre><code data-lang="js">const Players = game.GetService(&quot;Players&quot;);
+    const RunService = game.GetService(&quot;RunService&quot;);
+    
+    const platform = Instance.new(&quot;Part&quot;);
+    platform.Name = &quot;Platforma&quot;;
+    platform.Size = new Vector3(6, 1, 6);
+    platform.Position = new Vector3(0, 4, 0);
+    platform.Color = Color3.fromRGB(90, 170, 255);
+    platform.Parent = workspace;
+    
+    Players.PlayerAdded.Connect((player) =&gt; print(&quot;Dołączył:&quot;, player.Name));
+    let angle = 0;
+    RunService.Heartbeat.Connect((dt) =&gt; {
+      angle += dt;
+      platform.Position = new Vector3(Math.sin(angle) * 3, 4, 0);
+    });
+    task.delay(1, () =&gt; print(&quot;Minęła sekunda od startu!&quot;));</code></pre></div>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <section class="section-sm">
+          <div class="wrap">
+            <div class="card cta-band reveal">
+              <div>
+                <h2>Gotowy zbudować <span class="grad-text">swój świat?</span></h2>
+                <p>Pobierz FLARUNO Player i Studio, zbuduj pierwszą grę w edytorze 3D i zagraj w nią ze znajomymi — bez hostowania serwera.</p>
+              </div>
+              <div class="cta-actions">
+                <a class="btn btn-primary btn-lg" href="pobierz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg> Pobierz <span data-fill="latestVersion">v0.15.0</span></a>
+                <a class="btn btn-ghost btn-lg" href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Kod na GitHubie ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="FLARUNO — strona główna">
+            <svg class="brand-logo" viewBox="0 0 40 44" aria-hidden="true"><use href="#logo-mark"/></svg>
+            <span class="brand-copy"><strong>FLARUNO</strong><span>Player &amp; Studio</span></span>
+          </a>
+          <p>Dwie aplikacje desktopowe do tworzenia i grania w światy 3D — Player w stylu sklepu z grami i Studio w stylu profesjonalnego edytora. Napisane w Rust i Tauri 2.</p>
+          <div class="footer-badges"><span class="badge badge-green"><span class="dot"></span> <span data-fill="latestTag">v0.15.0</span></span><span class="badge">Rust + Tauri 2</span><span class="badge">Licencja MIT</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Aplikacje</h4>
+          <a href="player.html">FLARUNO Player</a>
+          <a href="studio.html">FLARUNO Studio</a>
+          <a href="skrypty.html">Skrypty i API</a>
+          <a href="pobierz.html">Pobierz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Więcej</h4>
+          <a href="aktualnosci.html">Aktualności</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="o-projekcie.html">O projekcie</a>
+          <a href="artykul.html?wpis=plan-rozwoju">Plan rozwoju</a>
+        </div>
+        <div class="footer-col">
+          <h4>GitHub</h4>
+          <a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">Repozytorium <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/releases" target="_blank" rel="noopener noreferrer">GitHub Releases <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/issues" target="_blank" rel="noopener noreferrer">Zgłoś błąd <span class="ext">↗</span></a>
+          <a href="https://github.com/HyperZmylka/flaruno/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencja MIT <span class="ext">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HyperZmylka · FLARUNO jest dostępne na licencji MIT.</span>
+        <span class="fb-right"><span>Strona projektu na GitHub Pages</span><a href="https://github.com/HyperZmylka/flaruno" target="_blank" rel="noopener noreferrer">github.com/HyperZmylka/flaruno ↗</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
